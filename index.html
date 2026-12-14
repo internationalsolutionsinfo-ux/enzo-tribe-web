@@ -380,6 +380,8 @@ form .full{grid-column:1/-1}
 @media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
 form label{display:grid;gap:6px;font-size:12px;color:#9b9b9b}
 form input,form select,form textarea{width:100%;min-height:46px;border:1px solid #2a2a2a;border-radius:12px;background:#0b0b0b;color:#fff;font:15px Sora,sans-serif;padding:10px 14px}
+.tel{display:grid;gap:6px;font-size:12px;color:#9b9b9b}
+.telrow{display:grid;grid-template-columns:116px minmax(0,1fr);gap:8px}
 form textarea{min-height:100px;resize:vertical}
 form [aria-invalid=true]{border-color:var(--org)}
 .err{color:#ff8a5c;font-size:12px}
@@ -596,7 +598,7 @@ body{background:var(--w)}
     <div class="cal" id="ctCal"><span class="ld">Cargando calendario…</span><iframe id="calF" title="Reservar reunión online con Enzo Capital Investment" data-src="https://calendly.com/enzotribeweb/30min?embed_type=Inline&amp;hide_gdpr_banner=1&amp;locale=es" loading="lazy"></iframe></div>
     <form id="form" novalidate hidden>
     <label class="full">Nombre<input id="f-n" autocomplete="name" aria-describedby="e-n"><small class="err" id="e-n"></small></label>
-    <label>Teléfono<input id="f-t" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="e-t"><small class="err" id="e-t"></small></label>
+    <div class="full tel"><span id="l-t">Teléfono</span><div class="telrow"><select id="f-pfx" aria-label="Prefijo del país" autocomplete="tel-country-code"><option value="+34" data-f="🇪🇸" data-n="España" selected>🇪🇸 +34</option><option value="+351" data-f="🇵🇹" data-n="Portugal">🇵🇹 +351</option><option value="+33" data-f="🇫🇷" data-n="Francia">🇫🇷 +33</option><option value="+39" data-f="🇮🇹" data-n="Italia">🇮🇹 +39</option><option value="+49" data-f="🇩🇪" data-n="Alemania">🇩🇪 +49</option><option value="+44" data-f="🇬🇧" data-n="Reino Unido">🇬🇧 +44</option><option value="+353" data-f="🇮🇪" data-n="Irlanda">🇮🇪 +353</option><option value="+31" data-f="🇳🇱" data-n="Países Bajos">🇳🇱 +31</option><option value="+32" data-f="🇧🇪" data-n="Bélgica">🇧🇪 +32</option><option value="+352" data-f="🇱🇺" data-n="Luxemburgo">🇱🇺 +352</option><option value="+41" data-f="🇨🇭" data-n="Suiza">🇨🇭 +41</option><option value="+43" data-f="🇦🇹" data-n="Austria">🇦🇹 +43</option><option value="+376" data-f="🇦🇩" data-n="Andorra">🇦🇩 +376</option><option value="+377" data-f="🇲🇨" data-n="Mónaco">🇲🇨 +377</option><option value="+1" data-f="🇺🇸" data-n="Estados Unidos / Canadá">🇺🇸 +1</option><option value="+52" data-f="🇲🇽" data-n="México">🇲🇽 +52</option><option value="+57" data-f="🇨🇴" data-n="Colombia">🇨🇴 +57</option><option value="+54" data-f="🇦🇷" data-n="Argentina">🇦🇷 +54</option><option value="+56" data-f="🇨🇱" data-n="Chile">🇨🇱 +56</option><option value="+51" data-f="🇵🇪" data-n="Perú">🇵🇪 +51</option><option value="+58" data-f="🇻🇪" data-n="Venezuela">🇻🇪 +58</option><option value="+598" data-f="🇺🇾" data-n="Uruguay">🇺🇾 +598</option><option value="+971" data-f="🇦🇪" data-n="Emiratos Árabes Unidos">🇦🇪 +971</option><option value="+966" data-f="🇸🇦" data-n="Arabia Saudí">🇸🇦 +966</option><option value="+974" data-f="🇶🇦" data-n="Catar">🇶🇦 +974</option><option value="+212" data-f="🇲🇦" data-n="Marruecos">🇲🇦 +212</option></select><input id="f-t" type="tel" autocomplete="tel-national" inputmode="tel" required aria-required="true" aria-labelledby="l-t" aria-describedby="e-t" placeholder="600 000 000"></div><small class="err" id="e-t"></small></div>
     <label class="full">Email<input id="f-e" type="email" autocomplete="email" aria-describedby="e-e"><small class="err" id="e-e"></small></label>
     <label>Perfil<select id="f-p"><option>Sociedad (IS)</option><option>Autónomo / profesional (IRPF)</option><option>Family office / grupo</option><option>Asesor fiscal</option></select></label>
     <label>¿Cómo prefieres que te contactemos?<select id="f-v"><option>Llamada</option><option>WhatsApp</option><option>Email</option></select></label>
@@ -631,6 +633,10 @@ f.addEventListener('go',go);}}
 /* contacto: pestañas calendario / formulario */
 function ctTab(t){document.querySelectorAll('.ctseg [data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));$('ctCal').hidden=t!=='cal';$('form').hidden=t!=='form';if(t==='cal'){const f=$('calF');if(f&&!f.src)f.dispatchEvent(new Event('go'))}}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>ctTab(b.dataset.tab)));
+
+/* prefijo: nombre del país solo con el desplegable abierto */
+{const ps=$('f-pfx');if(ps){const full=()=>[...ps.options].forEach(o=>o.textContent=`${o.dataset.f} ${o.dataset.n} (${o.value})`),short=()=>[...ps.options].forEach(o=>o.textContent=`${o.dataset.f} ${o.value}`);
+ps.addEventListener('mousedown',full);ps.addEventListener('focus',full);ps.addEventListener('change',()=>{short();ps.blur()});ps.addEventListener('blur',short);}}
 
 /* countdown */
 const now=new Date(),end=new Date(now.getFullYear(),11,31);
@@ -789,10 +795,10 @@ document.querySelectorAll('[data-fd]').forEach(b=>b.addEventListener('click',()=
 /* ---------- form ---------- */
 $('form').addEventListener('submit',e=>{
   e.preventDefault();const ok=$('ok');ok.classList.remove('show');
-  const checks=[['f-n','e-n',()=>$('f-n').value.trim()!=='','Escribe tu nombre'],['f-t','e-t',()=>$('f-t').value.replace(/\D/g,'').length>=9,'Escribe tu teléfono (mínimo 9 dígitos)'],['f-e','e-e',()=>/^\S+@\S+\.\S+$/.test($('f-e').value),'Revisa el email: falta la @ o el dominio'],['f-c','e-c',()=>$('f-c').checked,'Necesitamos tu permiso para responderte']];
+  const checks=[['f-n','e-n',()=>$('f-n').value.trim()!=='','Escribe tu nombre'],['f-t','e-t',()=>{const d=$('f-t').value.replace(/\D/g,'');return $('f-pfx').value==='+34'?d.length===9:d.length>=6&&d.length<=14},'Escribe un teléfono válido'],['f-e','e-e',()=>/^\S+@\S+\.\S+$/.test($('f-e').value),'Revisa el email: falta la @ o el dominio'],['f-c','e-c',()=>$('f-c').checked,'Necesitamos tu permiso para responderte']];
   let first=null;for(const [f,er,test,msg] of checks){const good=test();$(f).setAttribute('aria-invalid',!good);$(er).textContent=good?'':msg;if(!good&&!first)first=$(f)}
   if(first){first.focus();return}
-  const body=`Nombre: ${$('f-n').value}\nTeléfono: ${$('f-t').value}\nEmail: ${$('f-e').value}\nPerfil: ${$('f-p').value}\nContacto preferido: ${$('f-v').value}\nImporte: ${$('f-i').value}\n\n${$('f-m').value}`;
+  const body=`Nombre: ${$('f-n').value}\nTeléfono: ${$('f-pfx').value} ${$('f-t').value}\nEmail: ${$('f-e').value}\nPerfil: ${$('f-p').value}\nContacto preferido: ${$('f-v').value}\nImporte: ${$('f-i').value}\n\n${$('f-m').value}`;
   track('form_submit');ok.textContent='Se abrirá tu aplicación de correo con la consulta lista para enviar a enzotribesl@gmail.com. Si no se abre, escríbenos a esa dirección o llama al +34 659 526 495';ok.classList.add('show');
   try{location.href='mailto:enzotribesl@gmail.com?subject='+encodeURIComponent('Consulta incentivos fiscales')+'&body='+encodeURIComponent(body)}catch(err){}
 });
