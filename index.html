@@ -351,10 +351,15 @@ details p{padding:0 0 20px;color:var(--g4);max-width:70ch}
 .rent-n{font-size:clamp(72px,9vw,128px);font-weight:300;letter-spacing:-.05em;line-height:.9}
 .rent-n sup{font-size:.35em;vertical-align:.95em;margin-left:.04em;color:var(--g3)}
 .rent-n small{display:block;font-size:12px;letter-spacing:0;color:var(--g3);margin-top:14px;font-weight:400}
-@media(min-width:1101px){.liq{padding-left:clamp(24px,13vw,190px)}}
+@media(min-width:1101px){.liq,.ct{padding-left:clamp(24px,13vw,190px)}}
 .rent h2{font-size:clamp(28px,3.2vw,44px);line-height:1.08}
 .rent p{color:#c9c9c9;margin-top:16px;max-width:52ch;font-size:clamp(15px,1.2vw,17px);line-height:1.6}
 .rent p b{color:#fff;font-weight:600}
+.ctr{min-width:0}
+.ct .ctseg{background:#1f1f1f;margin-bottom:14px}
+.ct .ctseg button{color:#cfcfcf;min-height:42px;font-size:13px}
+.ct .ctseg button[aria-pressed=true]{background:#fff;color:var(--k)}
+[hidden]{display:none!important}
 .ct{background:var(--k);color:#fff;padding:clamp(88px,11vw,140px) clamp(24px,6vw,96px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px)}
 @media(max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}}
 .ct h2{font-size:clamp(36px,4.6vw,64px)}
@@ -463,8 +468,8 @@ footer a{color:inherit}
 body{background:var(--w)}
 .frame{max-width:none}
 @media(min-width:1441px){
-  .trust,.ct,footer{padding-left:calc((100% - 1440px)/2 + 96px);padding-right:calc((100% - 1440px)/2 + 96px)}
-  .sec,.how,.faq,.rsv,.rent,.liq{padding-left:calc((100% - 1440px)/2 + 190px);padding-right:calc((100% - 1440px)/2 + 96px)}
+  .trust,footer{padding-left:calc((100% - 1440px)/2 + 96px);padding-right:calc((100% - 1440px)/2 + 96px)}
+  .sec,.how,.faq,.rsv,.rent,.liq,.ct{padding-left:calc((100% - 1440px)/2 + 190px);padding-right:calc((100% - 1440px)/2 + 96px)}
   .hl{padding-left:calc(100% - 720px + 48px)}
   .hl .navl{max-width:none}
   .hr .navr{padding-right:calc(100% - 720px + 40px)}
@@ -474,7 +479,7 @@ body{background:var(--w)}
 </style>
 </head>
 <body>
-<ul class="side" id="side" aria-hidden="true"><i id="sidei"></i><li><a href="#top">Inicio</a></li><li><a href="#nosotros">Cómo funciona</a></li><li><a href="#pasos">Cinco pasos</a></li><li><a href="#objetivo">Tu objetivo fiscal</a></li><li><a href="#simulador">Casos prácticos</a></li><li><a href="#canarias">Para quién</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#reservar">Reservar</a></li><li><a href="#contacto">Contacto</a></li></ul>
+<ul class="side" id="side" aria-hidden="true"><i id="sidei"></i><li><a href="#top">Inicio</a></li><li><a href="#nosotros">Cómo funciona</a></li><li><a href="#pasos">Cinco pasos</a></li><li><a href="#objetivo">Tu objetivo fiscal</a></li><li><a href="#simulador">Casos prácticos</a></li><li><a href="#canarias">Para quién</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul>
 
 <div class="frame">
 <header class="hero" id="top">
@@ -508,14 +513,13 @@ body{background:var(--w)}
 <section class="how" id="nosotros" aria-labelledby="ns">
   <div class="how-h rv">
     <div><h2 id="ns">Reduce tu impuesto financiando cine y cultura</h2></div>
-    <div><p class="t">Las producciones de cine, series, artes escénicas y espectáculos en vivo generan una deducción fiscal. Mediante un contrato regulado por ley, se articula la participación en su financiación y se puede aplicar la correspondiente deducción en el Impuesto sobre Sociedades o en el IRPF. Cinco pasos, sin adquirir derechos sobre la obra ni asumir riesgos de taquilla.</p>
-    <div class="ctarow"><a class="pill k" href="#contacto" data-cta="valor">Solicitar consulta</a><a class="pill o" href="#simulador">Ver casos prácticos</a></div></div>
+    <div><p class="t">Las producciones de cine, series, artes escénicas y espectáculos en vivo generan una deducción fiscal. Mediante un contrato regulado por ley, se articula la participación en su financiación y se puede aplicar la correspondiente deducción en el Impuesto sobre Sociedades o en el IRPF. Cinco pasos, sin adquirir derechos sobre la obra ni asumir riesgos de taquilla.</p></div>
   </div>
   <div class="deckwrap" id="pasos">
     <div class="stage">
       <div class="big"><b>120&nbsp;%</b><small>de lo aportado, en deducción</small></div>
       <div class="chip" aria-hidden="true"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5 6.5 12 13 4"/></svg></i><span>Diligencia previa<small>Revisión jurídica, fiscal y documental</small></span></div>
-      <ol class="deck" id="deck" tabindex="0" aria-roledescription="carrusel" aria-label="Pasos de la operación. Usa las flechas para cambiar de paso."><li class="sc" data-i="0" aria-roledescription="paso" aria-label="Paso 1 de 5"><div class="sc-in"><div class="sc-top"><span class="sc-n">01</span><span class="sc-of">Paso 1 de 5</span></div><div class="sc-b"><h3>Inicio de la obra</h3><p>La productora inicia la producción audiovisual.</p></div></div></li><li class="sc" data-i="1" aria-roledescription="paso" aria-label="Paso 2 de 5"><div class="sc-in"><div class="sc-top"><span class="sc-n">02</span><span class="sc-of">Paso 2 de 5</span></div><div class="sc-b"><h3>Firma del contrato de financiación</h3><p>Se firma un contrato de financiación.</p></div></div></li><li class="sc" data-i="2" aria-roledescription="paso" aria-label="Paso 3 de 5"><div class="sc-in"><div class="sc-top"><span class="sc-n">03</span><span class="sc-of">Paso 3 de 5</span></div><div class="sc-b"><h3>Realización de la aportación</h3><p>El inversor aporta capital.</p></div></div></li><li class="sc" data-i="3" aria-roledescription="paso" aria-label="Paso 4 de 5"><div class="sc-in"><div class="sc-top"><span class="sc-n">04</span><span class="sc-of">Paso 4 de 5</span></div><div class="sc-b"><h3>Calificación de la obra</h3><p>Se califica la obra audiovisual.</p></div></div></li><li class="sc" data-i="4" aria-roledescription="paso" aria-label="Paso 5 de 5"><div class="sc-in"><div class="sc-top"><span class="sc-n">05</span><span class="sc-of">Paso 5 de 5</span></div><div class="sc-b"><h3>Traspaso de la deducción</h3><p>Se traspasan los créditos fiscales al inversor para su aplicación.</p><a class="pill sc-cta" href="#contacto" data-cta="pasos">Empezar mi operación <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div></div></li></ol>
+      <ol class="deck" id="deck" tabindex="0" aria-roledescription="carrusel" aria-label="Pasos de la operación. Usa las flechas para cambiar de paso."><li class="sc" data-i="0" aria-roledescription="paso" aria-label="Paso 1 de 5"><div class="sc-in"><div class="sc-top"><span class="sc-n">01</span><span class="sc-of">Paso 1 de 5</span></div><div class="sc-b"><h3>Inicio de la obra</h3><p>La productora inicia la producción audiovisual.</p></div></div></li><li class="sc" data-i="1" aria-roledescription="paso" aria-label="Paso 2 de 5"><div class="sc-in"><div class="sc-top"><span class="sc-n">02</span><span class="sc-of">Paso 2 de 5</span></div><div class="sc-b"><h3>Firma del contrato de financiación</h3><p>Se firma un contrato de financiación.</p></div></div></li><li class="sc" data-i="2" aria-roledescription="paso" aria-label="Paso 3 de 5"><div class="sc-in"><div class="sc-top"><span class="sc-n">03</span><span class="sc-of">Paso 3 de 5</span></div><div class="sc-b"><h3>Realización de la aportación</h3><p>El inversor aporta capital.</p></div></div></li><li class="sc" data-i="3" aria-roledescription="paso" aria-label="Paso 4 de 5"><div class="sc-in"><div class="sc-top"><span class="sc-n">04</span><span class="sc-of">Paso 4 de 5</span></div><div class="sc-b"><h3>Calificación de la obra</h3><p>Se califica la obra audiovisual.</p></div></div></li><li class="sc" data-i="4" aria-roledescription="paso" aria-label="Paso 5 de 5"><div class="sc-in"><div class="sc-top"><span class="sc-n">05</span><span class="sc-of">Paso 5 de 5</span></div><div class="sc-b"><h3>Traspaso de la deducción</h3><p>Se traspasan los créditos fiscales al inversor para su aplicación.</p></div></div></li></ol>
       <div class="minik"><b>Seguimiento</b><small>5 pasos hasta tu declaración</small><div class="steps5" id="mini"><button type="button" data-go="0" aria-label="Paso 1">1</button><button type="button" data-go="1" aria-label="Paso 2">2</button><button type="button" data-go="2" aria-label="Paso 3">3</button><button type="button" data-go="3" aria-label="Paso 4">4</button><button type="button" data-go="4" aria-label="Paso 5">5</button></div></div>
       <div class="dnav"><button type="button" class="rb" id="dprev" aria-label="Paso anterior"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M13 8H3M7 4 3 8l4 4"/></svg></button><button type="button" class="rb k" id="dnext" aria-label="Paso siguiente"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button></div>
       <p class="hint" aria-hidden="true">Arrastra la tarjeta o pulsa un paso</p>
@@ -536,7 +540,6 @@ body{background:var(--w)}
     <h2 id="ob">Fija tu objetivo fiscal antes del cierre</h2>
     <p class="t">Revisamos tu previsión de beneficio y te decimos cuánto puedes aportar sin superar los límites de tu cuota. Contrato, aportación y comunicación a la AEAT quedan listos antes del 31 de diciembre.</p>
     <p class="t" style="margin-top:14px"><span class="dot"></span>&nbsp; Quedan <b id="cnt">28</b> <span id="cntW">días</span> para operar en <span id="cntY">2026</span></p>
-    <div class="ctarow"><a class="pill k" href="#contacto" data-cta="objetivo">Solicitar consulta</a><small>Sin compromiso</small></div>
   </div>
   <div class="kcard rv">
     <h3>Ejemplo de operación</h3>
@@ -582,7 +585,6 @@ body{background:var(--w)}
     <h2 id="cn">Para quién es y qué financiamos</h2>
     <p class="t">Sin importe mínimo: ajustamos la aportación a tu cuota y a los límites de cada ejercicio.</p>
     <ul class="aud"><li><b>Sociedades</b>Reduce la cuota del Impuesto sobre Sociedades del ejercicio.</li><li><b>Autónomos y profesionales</b>La deducción se aplica en tu IRPF.</li><li><b>Family offices</b>Planificación fiscal recurrente ligada a la cultura.</li><li><b>Asesores fiscales</b>Una herramienta más para el cierre de tus clientes.</li></ul>
-    <div class="ctarow"><a class="pill k" href="#contacto" data-cta="para-quien">Solicitar consulta</a></div>
   </div>
   <div class="reg rv" aria-live="polite">
     <div class="seg s3" role="group" aria-label="Tipo de obra"><button type="button" data-fd="0" aria-pressed="true">Audiovisual</button><button type="button" data-fd="1" aria-pressed="false">Artes escénicas</button><button type="button" data-fd="2" aria-pressed="false">Espectáculos en vivo</button></div>
@@ -592,36 +594,29 @@ body{background:var(--w)}
   </div>
 </section>
 
-<section class="faq" id="faq" aria-labelledby="fq"><h2 id="fq">Preguntas frecuentes sobre los incentivos fiscales a la cultura</h2><div id="faqL"></div><div class="ctarow"><a class="pill k" href="#contacto" data-cta="faq">Resolver mis dudas con un asesor</a></div></section>
+<section class="faq" id="faq" aria-labelledby="fq"><h2 id="fq">Preguntas frecuentes sobre los incentivos fiscales a la cultura</h2><div id="faqL"></div></section>
 
-<section class="rsv" id="reservar" aria-labelledby="rs">
-  <div class="rv">
-    <h2 id="rs">Reserva tu <span>reunión online</span></h2>
-    <p class="t">Elige día y hora en nuestro calendario. Una videollamada de 30 minutos con un asesor, sin compromiso.</p>
-    <ul class="rl"><li>Revisamos tu perfil fiscal y tu cuota</li><li>Calculamos cuánto puedes aportar este año</li><li>Te explicamos los plazos antes del 31/12</li></ul>
-    <small class="alt">¿Prefieres que te llamemos? <a href="#contacto">Déjanos tus datos</a></small>
-  </div>
-  <div class="cal"><span class="ld">Cargando calendario…</span><iframe id="calF" title="Reservar reunión online con Enzo Capital Investment" data-src="https://calendly.com/enzotribeweb/30min?embed_type=Inline&amp;hide_gdpr_banner=1&amp;locale=es" loading="lazy"></iframe></div>
-</section>
 <section class="ct" id="contacto" aria-labelledby="co">
   <div>
     <h2 id="co">Solicita tu <span>consulta</span></h2>
-    <p class="t">Cuéntanos tu perfil y el importe aproximado. En la consulta te explicamos:</p>
+    <p class="t">Reserva una videollamada de 30 minutos o déjanos tus datos y te llamamos. Sin compromiso. En la consulta te explicamos:</p>
     <ul class="get"><li>Cuánto puedes aportar este año sin superar los límites de tu cuota</li><li>Tu ahorro neto estimado, con tus números</li><li>Los plazos para operar antes del cierre</li></ul>
     <div class="cnt"><span class="dot"></span><span>Quedan <b id="cnt2">28</b> <span id="cntW2">días</span> para operar en <span class="yleft">2026</span></span></div>
     <div class="direct">
       <a href="tel:+34659526495"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></i>+34 659 526 495</a>
       <a href="https://wa.me/34659526495"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6z"/></svg></i>WhatsApp</a>
-      <a href="#reservar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Reunión online</a>
       <a href="mailto:enzotribesl@gmail.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i>enzotribesl@gmail.com</a>
     </div>
   </div>
-  <form id="form" novalidate>
+  <div class="ctr">
+    <div class="seg ctseg" role="tablist" aria-label="Cómo quieres hablar con nosotros"><button type="button" role="tab" data-tab="cal" aria-pressed="true">Reservar videollamada</button><button type="button" role="tab" data-tab="form" aria-pressed="false">Prefiero que me llaméis</button></div>
+    <div class="cal" id="ctCal"><span class="ld">Cargando calendario…</span><iframe id="calF" title="Reservar reunión online con Enzo Capital Investment" data-src="https://calendly.com/enzotribeweb/30min?embed_type=Inline&amp;hide_gdpr_banner=1&amp;locale=es" loading="lazy"></iframe></div>
+    <form id="form" novalidate hidden>
     <label class="full">Nombre<input id="f-n" autocomplete="name" aria-describedby="e-n"><small class="err" id="e-n"></small></label>
     <label>Teléfono <span style="color:#666">(opcional)</span><input id="f-t" type="tel" autocomplete="tel"></label>
     <label class="full">Email<input id="f-e" type="email" autocomplete="email" aria-describedby="e-e"><small class="err" id="e-e"></small></label>
     <label>Perfil<select id="f-p"><option>Sociedad (IS)</option><option>Autónomo / profesional (IRPF)</option><option>Family office / grupo</option><option>Asesor fiscal</option></select></label>
-    <label>¿Cómo prefieres que te contactemos?<select id="f-v"><option>Llamada</option><option>WhatsApp</option><option>Email</option><option>Reunión online</option></select></label>
+    <label>¿Cómo prefieres que te contactemos?<select id="f-v"><option>Llamada</option><option>WhatsApp</option><option>Email</option></select></label>
     <label>Importe aproximado<select id="f-i"><option>Menos de 50.000 €</option><option>50.000 – 150.000 €</option><option>150.000 – 500.000 €</option><option>Más de 500.000 €</option></select></label>
     <label class="full">Mensaje <span style="color:#666">(opcional)</span><textarea id="f-m" placeholder="Ejemplo: cerramos el año con unos 600.000 € de beneficio"></textarea></label>
     <label class="full chk"><input type="checkbox" id="f-c" aria-describedby="e-c"><span>Acepto que Enzo Capital Investment use estos datos para responder a mi consulta, conforme al RGPD<small class="err" id="e-c" style="display:block"></small></span></label>
@@ -629,6 +624,7 @@ body{background:var(--w)}
     <p class="priv">Sin compromiso. Solo usamos tus datos para responderte.</p>
     <p class="ok" id="ok" role="status"></p>
   </form>
+  </div>
 </section>
 </main>
 <div class="mbar" id="mbar"><a class="pill w" href="#contacto" data-cta="sticky">Solicitar consulta</a><a class="wa" href="https://wa.me/34659526495" aria-label="WhatsApp" data-cta="sticky-wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6z"/></svg></a></div>
@@ -647,7 +643,11 @@ const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 /* calendly: load when near */
 {const f=$('calF');if(f){const go=()=>{if(!f.src){f.src=f.dataset.src+'&embed_domain='+location.hostname;f.addEventListener('load',()=>{const l=f.parentNode.querySelector('.ld');l&&l.remove()},{once:true})}};
 if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){go();io.disconnect()}},{rootMargin:'800px 0px'});io.observe(f)}else go();
-document.querySelectorAll('a[href="#reservar"]').forEach(a=>a.addEventListener('click',go));}}
+f.addEventListener('go',go);}}
+
+/* contacto: pestañas calendario / formulario */
+function ctTab(t){document.querySelectorAll('.ctseg [data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));$('ctCal').hidden=t!=='cal';$('form').hidden=t!=='form';if(t==='cal'){const f=$('calF');if(f&&!f.src)f.dispatchEvent(new Event('go'))}}
+document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>ctTab(b.dataset.tab)));
 
 /* countdown */
 const now=new Date(),end=new Date(now.getFullYear(),11,31);
@@ -670,7 +670,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.previousElementSibling&&el.previousElementSibling.classList.contains('rv')?.08:0)+'s';RM?el.classList.add('in'):io.observe(el)});
 
 /* side index */
-const ids=['top','nosotros','pasos','objetivo','simulador','canarias','faq','reservar','contacto'];const links=[...document.querySelectorAll('.side a')];
+const ids=['top','nosotros','pasos','objetivo','simulador','canarias','faq','contacto'];const links=[...document.querySelectorAll('.side a')];
 function side(){const y=innerHeight*.45;let k=0;ids.forEach((id,i)=>{if($(id).getBoundingClientRect().top<y)k=i});
   links.forEach((a,i)=>a.classList.toggle('on',i===k));const a=links[k],ul=$('side');$('sidei').style.top=(a.offsetTop)+'px';$('sidei').style.height=a.offsetHeight+'px';
   ul.classList.toggle('on',$('top').getBoundingClientRect().bottom<innerHeight*.6&&$('contacto').getBoundingClientRect().top>innerHeight*.4)}
@@ -725,7 +725,7 @@ $('hr').addEventListener('pointerleave',()=>{mx=0;my=0});
 
 
 /* simulator → contact, prefilled */
-$('want').addEventListener('click',()=>{const c=CS[ci];$('f-p').value=ci===2?'Autónomo / profesional (IRPF)':'Sociedad (IS)';
+$('want').addEventListener('click',()=>{ctTab('form');const c=CS[ci];$('f-p').value=ci===2?'Autónomo / profesional (IRPF)':'Sociedad (IS)';
   $('f-m').value=`Me interesa un caso como el de ejemplo: ${c.d} Aportación de ${c.a}.`;
   document.getElementById('contacto').scrollIntoView({behavior:RM?'auto':'smooth'});setTimeout(()=>$('f-n').focus({preventScroll:true}),RM?0:700);track('casos')});
 /* CTA clicks: hook for analytics (GA4/Meta) once installed */
@@ -735,10 +735,9 @@ document.querySelectorAll('[data-cta]').forEach(a=>a.addEventListener('click',()
 /* mobile timeline built from the step cards */
 (function(){const ol=document.createElement('ol');ol.className='tl';ol.setAttribute('aria-label','Los cinco pasos');
   dcs.forEach((c,i)=>{const li=document.createElement('li');const se=c.querySelector('.sc-b small'),sm=se?se.textContent:'',h=c.querySelector('h3').textContent,p=c.querySelector('.sc-b p').textContent,a=c.querySelector('.sc-b a');
-    li.innerHTML=`<span class="n">0${i+1}</span><div>${sm?`<small>${sm}</small>`:''}<h3>${h}</h3><p>${p}</p>${a?'<a class="pill k" href="#contacto" data-cta="pasos-m">Empezar mi operación</a>':''}</div>`;ol.appendChild(li)});
-  const ce=document.createElement('li');ce.className='tl-cta';ce.innerHTML='<a class="pill k" href="#contacto" data-cta="pasos">Empezar mi operación</a><small>Te acompañamos en los cinco pasos</small>';ol.appendChild(ce);
+    li.innerHTML=`<span class="n">0${i+1}</span><div>${sm?`<small>${sm}</small>`:''}<h3>${h}</h3><p>${p}</p></div>`;ol.appendChild(li)});
   document.querySelector('.deckwrap').appendChild(ol);
-  const lis=[...ol.children].filter(l=>l!==ce);
+  const lis=[...ol.children];
   const H=matchMedia('(min-width:1000px)');
   window.tlUpdate=()=>{if(getComputedStyle(ol).display==='none')return;const r=ol.getBoundingClientRect(),mid=innerHeight*.6;
     if(H.matches){const t=RM?1:Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(innerHeight*.4)));ol.style.setProperty('--tpn',t);lis.forEach((li,i)=>li.classList.toggle('on',t>=i/4-.001));return}
