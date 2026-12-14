@@ -673,7 +673,7 @@ document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.p
 const ids=['top','nosotros','pasos','objetivo','simulador','canarias','faq','contacto'];const links=[...document.querySelectorAll('.side a')];
 function side(){const y=innerHeight*.45;let k=0;ids.forEach((id,i)=>{if($(id).getBoundingClientRect().top<y)k=i});
   links.forEach((a,i)=>a.classList.toggle('on',i===k));const a=links[k],ul=$('side');$('sidei').style.top=(a.offsetTop)+'px';$('sidei').style.height=a.offsetHeight+'px';
-  ul.classList.toggle('on',$('top').getBoundingClientRect().bottom<innerHeight*.6&&$('contacto').getBoundingClientRect().top>innerHeight*.4)}
+  const ur=ul.getBoundingClientRect();ul.classList.toggle('on',document.querySelector('.trust').getBoundingClientRect().bottom<ur.top-16&&$('contacto').getBoundingClientRect().top>ur.bottom+16)}
 
 /* steps deck: each card is a step */
 const deck=$('deck'),dcs=[...deck.children],rss=[...document.querySelectorAll('.rs')],mins=[...$('mini').children];let cur=0;
