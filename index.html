@@ -645,7 +645,7 @@ const faq=[['¿Me convierto en coproductor o adquiero derechos?','No. El Contrat
 ['¿Quién puede invertir?','Sociedades en Impuesto sobre Sociedades y personas físicas con actividad económica en IRPF. Inversor y productora no pueden estar vinculados.'],
 ['¿Hasta cuándo puedo invertir para deducir este año?','El contrato, la aportación y la comunicación a la AEAT deben estar hechos antes del 31 de diciembre del ejercicio en el que quieres aplicar la deducción.'],
 ['¿Hay una inversión mínima?','No. Ajustamos la aportación a tu cuota y a los límites de deducción de cada ejercicio.'],
-['¿Solo cine?','No. También se financian series, artes escénicas y espectáculos musicales en directo, con su propio régimen de deducción.']];
+['¿Qué tipo de producciones se financian?','Producciones audiovisuales (cine, series, cortometrajes y otros formatos), artes escénicas y espectáculos en vivo.']];
 $('faqL').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
 
 /* reveal */
@@ -794,7 +794,7 @@ $('form').addEventListener('submit',e=>{
   if(first){first.focus();return}
   const body=`Nombre: ${$('f-n').value}\nTeléfono: ${$('f-t').value}\nEmail: ${$('f-e').value}\nPerfil: ${$('f-p').value}\nContacto preferido: ${$('f-v').value}\nImporte: ${$('f-i').value}\n\n${$('f-m').value}`;
   track('form_submit');ok.textContent='Se abrirá tu aplicación de correo con la consulta lista para enviar a enzotribesl@gmail.com. Si no se abre, escríbenos a esa dirección o llama al +34 659 526 495';ok.classList.add('show');
-  try{location.href='mailto:enzotribesl@gmail.com?subject='+encodeURIComponent('Simulación inversión en cine')+'&body='+encodeURIComponent(body)}catch(err){}
+  try{location.href='mailto:enzotribesl@gmail.com?subject='+encodeURIComponent('Consulta incentivos fiscales')+'&body='+encodeURIComponent(body)}catch(err){}
 });
 }
 </script>
