@@ -30,7 +30,7 @@
 </script>
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Opción 4 · Monocromo fintech
    VOICE: banca privada moderna: limpia, táctil, segura
@@ -381,6 +381,46 @@ footer p{margin-top:14px;max-width:110ch}
 @media(max-width:1200px) and (min-width:901px){.c-note{display:none}.c-chart{left:6%;bottom:8%}.c-ok{right:5%;bottom:10%}.c-bal{left:8%;top:16%}}
 @media(max-width:900px){.hr{min-height:min(560px,120vw)}}
 @media(max-width:600px){.c-chart{display:none}.c-note{left:4%;top:auto;bottom:6%;max-width:70%}}
+
+/* ---- review pass ---- */
+:root{--gt:#666}
+.ctarow small,.side a,.hint,.simnote{color:var(--gt)}
+.sc:nth-child(even) .sc-of,.sc:nth-child(even) .sc-b small{color:#5a5a5a}
+.sc:nth-child(odd) .sc-of,.sc:nth-child(odd) .sc-b small{color:#ababab}
+.logo{width:auto;height:auto;border-radius:0;background:none;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--k)}
+.logo img{width:46px;filter:none}
+.logo span{border-left:1px solid var(--k);padding-left:12px;line-height:1.05;white-space:nowrap;font-family:Montserrat,Sora,sans-serif}
+.logo b{font-weight:700;font-size:17px;letter-spacing:-.01em}.logo b em{font-style:normal;font-weight:400}
+.logo small{display:block;font-size:7.5px;letter-spacing:.42em;color:#555;margin-top:4px}
+.navr>span{display:none}
+@media(max-width:1200px){.logo span{display:none}}
+.hl .legal{position:relative;z-index:1;margin-top:10px;font-size:11.5px;line-height:1.5;color:#a8a8a8;max-width:52ch}
+.hl .legal a{color:#fff}
+.tnote{font-size:11.5px;color:var(--gt);margin:10px 0 0;text-align:center}
+.tnote a{color:var(--k)}
+footer a{color:inherit}
+.tl{display:none;list-style:none;padding:0;margin:28px 0 0;position:relative}
+.tl::before{content:"";position:absolute;left:19px;top:8px;bottom:8px;width:2px;background:var(--g2);border-radius:2px}
+.tl::after{content:"";position:absolute;left:19px;top:8px;width:2px;height:var(--tp,0%);background:var(--k);border-radius:2px;transition:height .2s linear}
+.tl li{position:relative;display:grid;grid-template-columns:40px minmax(0,1fr);gap:14px;padding:0 0 26px}
+.tl li:last-child{padding-bottom:0}
+.tl .n{position:relative;z-index:1;width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px var(--g2);display:grid;place-items:center;font-size:13px;font-weight:500;color:var(--gt);transition:background-color .3s,color .3s,box-shadow .3s}
+.tl li.on .n{background:var(--k);color:#fff;box-shadow:none}
+.tl small{font-size:12px;color:var(--gt)}
+.tl h3{font-size:18px;font-weight:500;letter-spacing:-.01em;margin:2px 0 4px}
+.tl p{font-size:14px;color:var(--g4)}
+.tl .pill{margin-top:12px}
+@media(max-width:760px){.deckwrap .stage{display:none}.tl{display:block}}
+.sc-in{opacity:1!important;transition:none!important}
+.mbrand{display:none}
+@media(max-width:900px){
+  .mbrand{position:relative;z-index:1;display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff}
+  .mbrand img{width:64px;filter:invert(1)}
+  .mbrand span{border-left:1px solid rgba(255,255,255,.6);padding-left:14px;line-height:1.05;font-family:Montserrat,Sora,sans-serif}
+  .mbrand b{font-weight:700;font-size:22px;letter-spacing:-.01em}.mbrand b em{font-style:normal;font-weight:400}
+  .mbrand small{display:block;font-size:9px;letter-spacing:.42em;color:#bdbdbd;margin-top:5px}
+  .hr .logo{visibility:hidden}
+}
 /* full-bleed backgrounds on wide screens; content keeps the 1440 column */
 body{background:var(--w)}
 .frame{max-width:none}
@@ -402,28 +442,30 @@ body{background:var(--w)}
 <header class="hero" id="top">
   <div class="hl">
     <nav class="navl" aria-label="Principal"><a href="#nosotros">Cómo funciona</a><a href="#simulador">Casos prácticos</a><a href="#canarias">Para quién</a><a href="#faq">Preguntas</a></nav>
+    <a class="mbrand" href="#top" aria-label="Enzo Capital Investment"><img src="mark-ec.png" alt=""><span><b>Enzo <em>Capital</em></b><small>INVESTMENT</small></span></a>
     <p class="slg" aria-hidden="true">Capital para crear. <span>Estrategia para crecer.</span></p>
     <h1 class="h1s">Incentivos fiscales en cine, artes escénicas y música: deduce hasta el 120&nbsp;% de lo aportado</h1>
-    <p class="sub">Para empresas, profesionales y family offices que quieren reducir su Impuesto sobre Sociedades o su IRPF. Un contrato regulado por ley, comunicado a Hacienda y sin riesgo de taquilla.</p>
+    <p class="sub">Para empresas, profesionales y family offices. Un contrato regulado por ley y comunicado a Hacienda.</p>
     <div class="acts"><a class="pill w" href="#contacto" data-cta="hero">Solicitar consulta <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="pill ow" href="#simulador">Ver casos prácticos</a></div>
-    <p class="urg"><span class="dot"></span> Quedan <b class="dleft">28</b> días para deducir en <span class="yleft">2026</span></p>
+    <p class="urg"><span class="dot"></span> Quedan <b class="dleft">28</b> días para operar en <span class="yleft">2026</span></p>
+    <p class="legal">Deducción de hasta el 120&nbsp;% de lo aportado, sujeta a los límites de tu cuota y al cumplimiento de los requisitos del art.&nbsp;39.7 LIS. <a href="aviso-legal/#deduccion">Condiciones</a></p>
     <a class="down" href="#nosotros" aria-label="Bajar a cómo funciona"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 2v12M3 9l5 5 5-5"/></svg></a>
   </div>
   <div class="hr" id="hr">
-    <div class="navr"><span style="width:96px"></span><a class="logo" href="#top" aria-label="Enzo Capital Investment, inicio"><img src="mark-ec.png" alt="" width="40" height="29"></a><div class="r"><a class="pill o" href="area-inversores/" data-cta="area-inversores">Área inversores</a><a class="pill k" href="#contacto" data-cta="nav">Solicitar consulta</a></div></div>
+    <div class="navr"><span style="width:96px"></span><a class="logo" href="#top" aria-label="Enzo Capital Investment, inicio"><img src="mark-ec.png" alt="" width="40" height="29"><span><b>Enzo <em>Capital</em></b><small>INVESTMENT</small></span></a><div class="r"><a class="pill o" href="area-inversores/" data-cta="area-inversores">Área inversores</a><a class="pill k" href="#contacto" data-cta="nav">Solicitar consulta</a></div></div>
     <canvas id="blob" aria-hidden="true"></canvas>
-    <div class="fc c-bal" data-d="14"><a class="arr" href="#simulador" aria-label="Ver casos prácticos"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11 11 5M6 5h5v5"/></svg></a><b>120.000 €</b><small>Deducción aplicable</small></div>
+    <div class="fc c-bal" data-d="14"><a class="arr" href="#simulador" aria-label="Ver casos prácticos"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 11 11 5M6 5h5v5"/></svg></a><b>120.000 €</b><small>Deduces en tu impuesto</small></div>
     <div class="fc c-note" data-d="26"><i><img src="mark-ec.png" alt=""></i><span>Contrato art. 39.7 comunicado a la AEAT<small>Hace un momento</small></span></div>
-    <div class="fc c-chart" data-d="20"><b>9.375 €</b><small>Cuota IS · antes 18.150 € (ejemplo)</small>
+    <div class="fc c-chart" data-d="20"><b>100.000 €</b><small>Aportas · ejemplo</small>
       <svg viewBox="0 0 200 70" preserveAspectRatio="none"><defs><linearGradient id="gch" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0b0b" stop-opacity=".35"/><stop offset="1" stop-color="#0b0b0b" stop-opacity="0"/></linearGradient></defs><path d="M0 18 C30 20 45 14 70 22 S110 30 125 34 150 52 170 50 190 58 200 60 V70 H0Z" fill="url(#gch)"/><path d="M0 18 C30 20 45 14 70 22 S110 30 125 34 150 52 170 50 190 58 200 60" fill="none" stroke="#0b0b0b" stroke-width="1.6"/><circle cx="125" cy="34" r="4" fill="#0b0b0b" stroke="#fff" stroke-width="2"/></svg></div>
-    <div class="fc c-ok" data-d="32"><b>+15.000 €</b><small style="color:#9b9b9b;font-size:10.5px">Ahorro neto</small><div class="w"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5 6.5 12 13 4"/></svg></i>Deducción aplicada en tu declaración</div></div>
-    <div class="soc"><a href="https://wa.me/34659536495" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6z"/></svg></a><a href="mailto:enzotribesl@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a><a href="tel:+34659536495" aria-label="Teléfono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></a></div>
+    <div class="fc c-ok" data-d="32"><b>+15.000 €</b><small style="color:#b5b5b5;font-size:11px">Ahorro neto estimado</small><div class="w"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5 6.5 12 13 4"/></svg></i>Deducción aplicada en tu declaración</div></div>
   </div>
 </header>
 
 <main>
 <section class="trust" aria-label="Garantías de la operación">
   <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Contrato art. 39.7 LIS</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Comunicado ante la AEAT</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Cine, artes escénicas y música</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Sin riesgo de taquilla</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Primera consulta sin compromiso</li></ul>
+  <p class="tnote">«Sin riesgo de taquilla»: tu deducción no depende de la recaudación de la obra, sino de que la producción cumpla los requisitos legales. <a href="aviso-legal/#deduccion">Ver condiciones</a></p>
 </section>
 <section class="how" id="nosotros" aria-labelledby="ns">
   <div class="how-h rv">
@@ -456,6 +498,7 @@ body{background:var(--w)}
     <h3>Ejemplo de operación</h3>
     <small>Aportación</small><span class="v">100.000 €</span>
     <small style="display:block;margin-top:14px">Deducción en tu impuesto</small><span class="v">120.000 €</span>
+    <small style="display:block;margin-top:14px">Ahorro neto estimado</small><span class="v">≈ 15.000 €</span>
     <div class="ok"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 8.5 6.5 12 13 4"/></svg></i>Sociedad con 1 M€ de beneficio: la deducción cabe entera en su cuota del año</div>
   </div>
 </section>
@@ -476,7 +519,7 @@ body{background:var(--w)}
     </div>
     <div class="sim rv" aria-live="polite">
       <h3>Así se traduce en tu impuesto</h3>
-      <div class="seg s3" role="group" aria-label="Caso práctico"><button type="button" data-cs="0" aria-pressed="true">Nueva creación</button><button type="button" data-cs="1" aria-pressed="false">Persona jurídica</button><button type="button" data-cs="2" aria-pressed="false">Persona física</button></div>
+      <div class="seg s3" role="group" aria-label="Caso práctico"><button type="button" data-cs="1" aria-pressed="true">Persona jurídica</button><button type="button" data-cs="0" aria-pressed="false">Nueva creación</button><button type="button" data-cs="2" aria-pressed="false">Persona física</button></div>
       <p class="cdesc" id="cs-d"></p>
       <div class="out">
         <div class="k"><span><small id="cs-kl"></small><b id="cs-k"></b></span><small id="cs-kn"></small></div>
@@ -505,14 +548,14 @@ body{background:var(--w)}
   </div>
 </section>
 
-<section class="faq" id="faq" aria-labelledby="fq"><h2 id="fq">Preguntas frecuentes sobre los incentivos fiscales a la cultura</h2><div id="faqL"></div><div class="ctarow"><a class="pill k" href="#contacto" data-cta="faq">Resolver mis dudas con un asesor</a><a class="pill o" href="https://wa.me/34659536495" data-cta="faq-wa">Preguntar por WhatsApp</a></div></section>
+<section class="faq" id="faq" aria-labelledby="fq"><h2 id="fq">Preguntas frecuentes sobre los incentivos fiscales a la cultura</h2><div id="faqL"></div><div class="ctarow"><a class="pill k" href="#contacto" data-cta="faq">Resolver mis dudas con un asesor</a></div></section>
 
 <section class="ct" id="contacto" aria-labelledby="co">
   <div>
     <h2 id="co">Solicita tu <span>consulta</span></h2>
     <p class="t">Cuéntanos tu perfil y el importe aproximado. En la consulta te explicamos:</p>
     <ul class="get"><li>Cuánto puedes aportar este año sin superar los límites de tu cuota</li><li>Tu ahorro neto estimado, con tus números</li><li>Los plazos para operar antes del cierre</li></ul>
-    <div class="cnt"><span class="dot"></span><span><b id="cnt2">28</b> <span id="cntW2">días</span> para operar este año</span></div>
+    <div class="cnt"><span class="dot"></span><span>Quedan <b id="cnt2">28</b> <span id="cntW2">días</span> para operar en <span class="yleft">2026</span></span></div>
     <div class="direct">
       <a href="tel:+34659536495"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></i>+34 659 536 495</a>
       <a href="https://wa.me/34659536495"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6z"/></svg></i>WhatsApp</a>
@@ -525,7 +568,7 @@ body{background:var(--w)}
     <label>Teléfono <span style="color:#666">(opcional)</span><input id="f-t" type="tel" autocomplete="tel"></label>
     <label class="full">Email<input id="f-e" type="email" autocomplete="email" aria-describedby="e-e"><small class="err" id="e-e"></small></label>
     <label>Perfil<select id="f-p"><option>Sociedad (IS)</option><option>Autónomo / profesional (IRPF)</option><option>Family office / grupo</option><option>Asesor fiscal</option></select></label>
-    <label>Prefiero que me contactéis por<select id="f-v"><option>Llamada</option><option>WhatsApp</option><option>Email</option><option>Reunión online</option></select></label>
+    <label>¿Cómo prefieres que te contactemos?<select id="f-v"><option>Llamada</option><option>WhatsApp</option><option>Email</option><option>Reunión online</option></select></label>
     <label>Importe aproximado<select id="f-i"><option>Menos de 50.000 €</option><option>50.000 – 150.000 €</option><option>150.000 – 500.000 €</option><option>Más de 500.000 €</option></select></label>
     <label class="full">Mensaje <span style="color:#666">(opcional)</span><textarea id="f-m" placeholder="Ejemplo: cerramos el año con unos 600.000 € de beneficio"></textarea></label>
     <label class="full chk"><input type="checkbox" id="f-c" aria-describedby="e-c"><span>Acepto que Enzo Capital Investment use estos datos para responder a mi consulta, conforme al RGPD<small class="err" id="e-c" style="display:block"></small></span></label>
@@ -536,7 +579,7 @@ body{background:var(--w)}
 </section>
 </main>
 <div class="mbar" id="mbar"><a class="pill w" href="#contacto" data-cta="sticky">Solicitar consulta</a><a class="wa" href="https://wa.me/34659536495" aria-label="WhatsApp" data-cta="sticky-wa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6z"/></svg></a></div>
-<footer><div class="r"><span>Enzo Capital Investment · Capital para crear. Estrategia para crecer.</span><span>enzotribesl@gmail.com · +34 659 536 495</span><span>Aviso legal · Privacidad · Cookies</span></div><p>La información de esta web es divulgativa y no constituye asesoramiento fiscal, jurídico ni financiero. La deducción depende del cumplimiento de los arts. 36 y 39.7 LIS y de la cuota disponible de cada contribuyente.</p></footer>
+<footer><div class="r"><span>Enzo Capital Investment · Capital para crear. Estrategia para crecer.</span><span>enzotribesl@gmail.com · +34 659 536 495</span><span><a href="aviso-legal/">Aviso legal</a> · <a href="aviso-legal/#privacidad">Privacidad</a> · <a href="aviso-legal/#cookies">Cookies</a></span></div><p>La información de esta web es divulgativa y no constituye asesoramiento fiscal, jurídico ni financiero. La deducción depende del cumplimiento de los arts. 36 y 39.7 LIS y de la cuota disponible de cada contribuyente.</p></footer>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -629,7 +672,20 @@ $('want').addEventListener('click',()=>{const c=CS[ci];$('f-p').value=ci===2?'Au
 /* CTA clicks: hook for analytics (GA4/Meta) once installed */
 function track(id){try{window.dataLayer=window.dataLayer||[];window.dataLayer.push({event:'cta_click',cta:id})}catch(e){}}
 document.querySelectorAll('[data-cta]').forEach(a=>a.addEventListener('click',()=>track(a.dataset.cta)));
-function mbar(){$('mbar').classList.toggle('on',$('top').getBoundingClientRect().bottom<0&&$('contacto').getBoundingClientRect().top>innerHeight*.6)}
+
+/* mobile timeline built from the step cards */
+(function(){const ol=document.createElement('ol');ol.className='tl';ol.setAttribute('aria-label','Los cinco pasos');
+  dcs.forEach((c,i)=>{const li=document.createElement('li');const sm=c.querySelector('.sc-b small').textContent,h=c.querySelector('h3').textContent,p=c.querySelector('.sc-b p').textContent,a=c.querySelector('.sc-b a');
+    li.innerHTML=`<span class="n">0${i+1}</span><div><small>${sm}</small><h3>${h}</h3><p>${p}</p>${a?'<a class="pill k" href="#contacto" data-cta="pasos-m">Empezar mi operación</a>':''}</div>`;ol.appendChild(li)});
+  document.querySelector('.deckwrap').appendChild(ol);
+  const lis=[...ol.children];
+  window.tlUpdate=()=>{if(getComputedStyle(ol).display==='none')return;const r=ol.getBoundingClientRect(),mid=innerHeight*.6;
+    lis.forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top<mid));ol.style.setProperty('--tp',Math.max(0,Math.min(100,(mid-r.top)/r.height*100))+'%')}})();
+let lastY=scrollY,mbT;
+function mbar(){const y=scrollY,down=y>lastY+4,up=y<lastY-4;lastY=y;if(window.tlUpdate)tlUpdate();
+  const ok=$('top').getBoundingClientRect().bottom<0&&$('contacto').getBoundingClientRect().top>innerHeight*.6,m=$('mbar');
+  clearTimeout(mbT);if(!ok){m.classList.remove('on');return}
+  if(down)m.classList.remove('on');if(up)m.classList.add('on');mbT=setTimeout(()=>m.classList.add('on'),700)}
 let tk=false;function frame(){side();mbar();fan();if(!RM){card()}tk=false}
 addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(frame)}},{passive:true});addEventListener('resize',frame);frame();
 
@@ -673,13 +729,13 @@ if(window.THREE&&!RM){try{
 const CS=[{d:'Sociedad de nueva creación que tributa al 15 % en el Impuesto sobre Sociedades.',kl:'Reducción de cuota',k:'8.775 €',kn:'Cuota: 18.150 € → 9.375 €',a:'7.500 €',b:'9.000 €',bars:[['Sin incentivo',100,'18.150 €'],['Con incentivo',51.7,'9.375 €',1]]},
 {d:'Empresa con beneficios recurrentes que tributa por el Impuesto sobre Sociedades.',kl:'Ahorro neto estimado',k:'≈ 15.000 €',kn:'Tras la tributación del ejemplo',a:'100.000 €',b:'120.000 €',bars:[['Aportación',83.3,'100.000 €'],['Deducción',100,'120.000 €',1]]},
 {d:'Profesional con elevada cuota de IRPF que financia una producción.',kl:'Beneficio neto estimado',k:'≈ 8.000 €',kn:'Tras la tributación del ejemplo',a:'50.000 €',b:'60.000 €',bars:[['Aportación',83.3,'50.000 €'],['Deducción',100,'60.000 €',1]]}];
-let ci=0;
+let ci=1;
 function showCase(i){ci=i;const c=CS[i];document.querySelectorAll('[data-cs]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cs===i));
   $('cs-d').textContent=c.d;$('cs-kl').textContent=c.kl;$('cs-k').textContent=c.k;$('cs-kn').textContent=c.kn;$('cs-a').textContent=c.a;$('cs-b').textContent=c.b;
   $('cs-bars').innerHTML=c.bars.map(b=>`<div class="cbar${b[3]?' g':''}"><span>${b[0]}</span><div class="tr"><i data-w="${b[1]}">${b[2]}</i></div></div>`).join('');
   requestAnimationFrame(()=>requestAnimationFrame(()=>$('cs-bars').querySelectorAll('i').forEach(x=>x.style.width=x.dataset.w+'%')))}
 document.querySelectorAll('[data-cs]').forEach(b=>b.addEventListener('click',()=>showCase(+b.dataset.cs)));
-showCase(0);
+showCase(1);
 
 /* ---------- what we finance ---------- */
 const FD=[{a:'36.1',w:100,n:'Largometrajes, cortometrajes y series audiovisuales de ficción, animación o documental producidos en España.'},{a:'36.3',w:70,n:'Teatro, danza y espectáculos en directo producidos en España.'},{a:'36.3',w:55,n:'Producción de espectáculos musicales en directo.'}];
