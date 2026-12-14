@@ -596,7 +596,7 @@ body{background:var(--w)}
     <div class="cal" id="ctCal"><span class="ld">Cargando calendario…</span><iframe id="calF" title="Reservar reunión online con Enzo Capital Investment" data-src="https://calendly.com/enzotribeweb/30min?embed_type=Inline&amp;hide_gdpr_banner=1&amp;locale=es" loading="lazy"></iframe></div>
     <form id="form" novalidate hidden>
     <label class="full">Nombre<input id="f-n" autocomplete="name" aria-describedby="e-n"><small class="err" id="e-n"></small></label>
-    <label>Teléfono <span style="color:#666">(opcional)</span><input id="f-t" type="tel" autocomplete="tel"></label>
+    <label>Teléfono<input id="f-t" type="tel" autocomplete="tel" inputmode="tel" required aria-required="true" aria-describedby="e-t"><small class="err" id="e-t"></small></label>
     <label class="full">Email<input id="f-e" type="email" autocomplete="email" aria-describedby="e-e"><small class="err" id="e-e"></small></label>
     <label>Perfil<select id="f-p"><option>Sociedad (IS)</option><option>Autónomo / profesional (IRPF)</option><option>Family office / grupo</option><option>Asesor fiscal</option></select></label>
     <label>¿Cómo prefieres que te contactemos?<select id="f-v"><option>Llamada</option><option>WhatsApp</option><option>Email</option></select></label>
@@ -789,7 +789,7 @@ document.querySelectorAll('[data-fd]').forEach(b=>b.addEventListener('click',()=
 /* ---------- form ---------- */
 $('form').addEventListener('submit',e=>{
   e.preventDefault();const ok=$('ok');ok.classList.remove('show');
-  const checks=[['f-n','e-n',()=>$('f-n').value.trim()!=='','Escribe tu nombre'],['f-e','e-e',()=>/^\S+@\S+\.\S+$/.test($('f-e').value),'Revisa el email: falta la @ o el dominio'],['f-c','e-c',()=>$('f-c').checked,'Necesitamos tu permiso para responderte']];
+  const checks=[['f-n','e-n',()=>$('f-n').value.trim()!=='','Escribe tu nombre'],['f-t','e-t',()=>$('f-t').value.replace(/\D/g,'').length>=9,'Escribe tu teléfono (mínimo 9 dígitos)'],['f-e','e-e',()=>/^\S+@\S+\.\S+$/.test($('f-e').value),'Revisa el email: falta la @ o el dominio'],['f-c','e-c',()=>$('f-c').checked,'Necesitamos tu permiso para responderte']];
   let first=null;for(const [f,er,test,msg] of checks){const good=test();$(f).setAttribute('aria-invalid',!good);$(er).textContent=good?'':msg;if(!good&&!first)first=$(f)}
   if(first){first.focus();return}
   const body=`Nombre: ${$('f-n').value}\nTeléfono: ${$('f-t').value}\nEmail: ${$('f-e').value}\nPerfil: ${$('f-p').value}\nContacto preferido: ${$('f-v').value}\nImporte: ${$('f-i').value}\n\n${$('f-m').value}`;
