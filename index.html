@@ -434,7 +434,21 @@ footer a{color:inherit}
 .tl h3{font-size:18px;font-weight:500;letter-spacing:-.01em;margin:2px 0 4px}
 .tl p{font-size:14px;color:var(--g4)}
 .tl .pill{margin-top:12px}
-@media(max-width:760px){.deckwrap .stage{display:none}.tl{display:block}}
+.tl .tl-cta{display:none}
+.deckwrap .stage{display:none}.tl{display:block}
+@media(min-width:1000px){
+  .tl{--g:clamp(20px,2.4vw,40px);--pd:clamp(32px,4vw,56px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:var(--g);margin-top:clamp(48px,6vw,80px);padding:var(--pd);background:var(--g1);border-radius:28px}
+  .tl::before,.tl::after{left:calc(var(--pd) + 20px);top:calc(var(--pd) + 19px);bottom:auto;height:2px}
+  .tl::before{width:calc(100% - 2*var(--pd) - (100% - 2*var(--pd) - 4*var(--g))/5)}
+  .tl::after{width:calc((100% - 2*var(--pd) - (100% - 2*var(--pd) - 4*var(--g))/5)*var(--tpn,0));transition:width .25s linear}
+  .tl li{display:block;padding:0}
+  .tl .n{margin-bottom:22px}
+  .tl li:not(.tl-cta) .pill{display:none}
+  .tl .tl-cta{display:flex;grid-column:1/-1;align-items:center;gap:16px;padding-top:clamp(8px,1.5vw,20px);border-top:1px solid var(--g2)}
+  .tl .tl-cta .pill{margin:0}
+  .tl h3{font-size:clamp(17px,1.35vw,20px);line-height:1.2;margin:4px 0 8px}
+  .tl p{font-size:14px;line-height:1.55}
+}
 .sc-in{opacity:1!important;transition:none!important}
 .mbrand{display:none}
 @media(max-width:900px){
@@ -722,10 +736,13 @@ document.querySelectorAll('[data-cta]').forEach(a=>a.addEventListener('click',()
 (function(){const ol=document.createElement('ol');ol.className='tl';ol.setAttribute('aria-label','Los cinco pasos');
   dcs.forEach((c,i)=>{const li=document.createElement('li');const sm=c.querySelector('.sc-b small').textContent,h=c.querySelector('h3').textContent,p=c.querySelector('.sc-b p').textContent,a=c.querySelector('.sc-b a');
     li.innerHTML=`<span class="n">0${i+1}</span><div><small>${sm}</small><h3>${h}</h3><p>${p}</p>${a?'<a class="pill k" href="#contacto" data-cta="pasos-m">Empezar mi operación</a>':''}</div>`;ol.appendChild(li)});
+  const ce=document.createElement('li');ce.className='tl-cta';ce.innerHTML='<a class="pill k" href="#contacto" data-cta="pasos">Empezar mi operación</a><small>Te acompañamos en los cinco pasos</small>';ol.appendChild(ce);
   document.querySelector('.deckwrap').appendChild(ol);
-  const lis=[...ol.children];
+  const lis=[...ol.children].filter(l=>l!==ce);
+  const H=matchMedia('(min-width:1000px)');
   window.tlUpdate=()=>{if(getComputedStyle(ol).display==='none')return;const r=ol.getBoundingClientRect(),mid=innerHeight*.6;
-    lis.forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top<mid));ol.style.setProperty('--tp',Math.max(0,Math.min(100,(mid-r.top)/r.height*100))+'%')}})();
+    if(H.matches){const t=RM?1:Math.max(0,Math.min(1,(innerHeight*.85-r.top)/(innerHeight*.4)));ol.style.setProperty('--tpn',t);lis.forEach((li,i)=>li.classList.toggle('on',t>=i/4-.001));return}
+    lis.forEach(li=>li.classList.toggle('on',li.getBoundingClientRect().top<mid));ol.style.setProperty('--tp',Math.max(0,Math.min(100,(mid-r.top)/r.height*100))+'%')};tlUpdate();addEventListener('resize',tlUpdate)})();
 let lastY=scrollY,mbT;
 function mbar(){const y=scrollY,down=y>lastY+4,up=y<lastY-4;lastY=y;if(window.tlUpdate)tlUpdate();
   const ok=$('top').getBoundingClientRect().bottom<0&&$('contacto').getBoundingClientRect().top>innerHeight*.6,m=$('mbar');
