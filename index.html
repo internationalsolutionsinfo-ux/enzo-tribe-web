@@ -373,6 +373,14 @@ footer p{margin-top:14px;max-width:110ch}
 .rv.in{opacity:1;translate:0 0}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.rv{opacity:1;translate:none;transition:none}details::details-content{transition:none}.hl::before{animation:none}}
 
+
+/* responsive pass */
+.ctarow>*{margin:0!important}.ctarow small{line-height:1.2;align-self:center}
+.sec,.how,.faq{padding-top:clamp(72px,9vw,128px);padding-bottom:clamp(72px,9vw,128px)}
+.liq,.ct{padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(72px,9vw,120px)}
+@media(max-width:1200px) and (min-width:901px){.c-note{display:none}.c-chart{left:6%;bottom:8%}.c-ok{right:5%;bottom:10%}.c-bal{left:8%;top:16%}}
+@media(max-width:900px){.hr{min-height:min(560px,120vw)}}
+@media(max-width:600px){.c-chart{display:none}.c-note{left:4%;top:auto;bottom:6%;max-width:70%}}
 /* full-bleed backgrounds on wide screens; content keeps the 1440 column */
 body{background:var(--w)}
 .frame{max-width:none}
