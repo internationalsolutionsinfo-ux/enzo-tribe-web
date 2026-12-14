@@ -331,6 +331,19 @@ details[open]::details-content{block-size:auto}
 details p{padding:0 0 20px;color:var(--g4);max-width:70ch}
 
 /* contact */
+.rsv{background:var(--g1);padding:clamp(72px,9vw,128px) clamp(24px,6vw,96px) clamp(72px,9vw,128px) clamp(24px,13vw,190px);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start}
+.rsv h2{font-size:clamp(32px,3.8vw,52px)}
+.rsv h2 span{color:var(--g3)}
+.rsv p.t{color:var(--g4);max-width:36ch;margin-top:20px}
+.rsv ul.rl{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:12px;font-size:15px}
+.rsv ul.rl li{display:flex;gap:10px;align-items:center}
+.rsv ul.rl li:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--k);flex:none}
+.rsv small.alt{display:block;margin-top:24px;color:var(--g4);font-size:13px}
+.rsv small.alt a{color:var(--k)}
+.cal{background:#fff;border-radius:24px;box-shadow:0 1px 0 var(--g2),0 24px 60px -30px rgba(0,0,0,.25);overflow:hidden;position:relative;min-height:700px}
+.cal iframe{display:block;width:100%;height:700px;border:0}
+.cal .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--g3);font-size:13px;pointer-events:none}
+@media(max-width:900px){.rsv{grid-template-columns:minmax(0,1fr)}.cal,.cal iframe{min-height:0;height:1040px}.cal{border-radius:20px}}
 .ct{background:var(--k);color:#fff;padding:clamp(88px,11vw,140px) clamp(24px,6vw,96px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px)}
 @media(max-width:900px){.ct{grid-template-columns:minmax(0,1fr)}}
 .ct h2{font-size:clamp(36px,4.6vw,64px)}
@@ -425,7 +438,7 @@ footer a{color:inherit}
 body{background:var(--w)}
 .frame{max-width:none}
 @media(min-width:1441px){
-  .trust,.liq,.ct,footer{padding-left:calc((100% - 1440px)/2 + 96px);padding-right:calc((100% - 1440px)/2 + 96px)}
+  .trust,.liq,.ct,.rsv,footer{padding-left:calc((100% - 1440px)/2 + 96px);padding-right:calc((100% - 1440px)/2 + 96px)}
   .sec,.how,.faq{padding-left:calc((100% - 1440px)/2 + 190px);padding-right:calc((100% - 1440px)/2 + 96px)}
   .hl{padding-left:calc(100% - 720px + 48px)}
   .hl .navl{max-width:none}
@@ -436,7 +449,7 @@ body{background:var(--w)}
 </style>
 </head>
 <body>
-<ul class="side" id="side" aria-hidden="true"><i id="sidei"></i><li><a href="#top">Inicio</a></li><li><a href="#nosotros">Cómo funciona</a></li><li><a href="#pasos">Cinco pasos</a></li><li><a href="#objetivo">Tu objetivo fiscal</a></li><li><a href="#simulador">Casos prácticos</a></li><li><a href="#canarias">Para quién</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul>
+<ul class="side" id="side" aria-hidden="true"><i id="sidei"></i><li><a href="#top">Inicio</a></li><li><a href="#nosotros">Cómo funciona</a></li><li><a href="#pasos">Cinco pasos</a></li><li><a href="#objetivo">Tu objetivo fiscal</a></li><li><a href="#simulador">Casos prácticos</a></li><li><a href="#canarias">Para quién</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#reservar">Reservar</a></li><li><a href="#contacto">Contacto</a></li></ul>
 
 <div class="frame">
 <header class="hero" id="top">
@@ -550,6 +563,15 @@ body{background:var(--w)}
 
 <section class="faq" id="faq" aria-labelledby="fq"><h2 id="fq">Preguntas frecuentes sobre los incentivos fiscales a la cultura</h2><div id="faqL"></div><div class="ctarow"><a class="pill k" href="#contacto" data-cta="faq">Resolver mis dudas con un asesor</a></div></section>
 
+<section class="rsv" id="reservar" aria-labelledby="rs">
+  <div class="rv">
+    <h2 id="rs">Reserva tu <span>reunión online</span></h2>
+    <p class="t">Elige día y hora en nuestro calendario. Una videollamada de 30 minutos con un asesor, sin compromiso.</p>
+    <ul class="rl"><li>Revisamos tu perfil fiscal y tu cuota</li><li>Calculamos cuánto puedes aportar este año</li><li>Te explicamos los plazos antes del 31/12</li></ul>
+    <small class="alt">¿Prefieres que te llamemos? <a href="#contacto">Déjanos tus datos</a></small>
+  </div>
+  <div class="cal"><span class="ld">Cargando calendario…</span><iframe id="calF" title="Reservar reunión online con Enzo Capital Investment" data-src="https://calendly.com/enzotribeweb/30min?embed_type=Inline&amp;hide_gdpr_banner=1&amp;locale=es" loading="lazy"></iframe></div>
+</section>
 <section class="ct" id="contacto" aria-labelledby="co">
   <div>
     <h2 id="co">Solicita tu <span>consulta</span></h2>
@@ -559,7 +581,7 @@ body{background:var(--w)}
     <div class="direct">
       <a href="tel:+34659536495"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></i>+34 659 536 495</a>
       <a href="https://wa.me/34659536495"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6z"/></svg></i>WhatsApp</a>
-      <a href="mailto:enzotribesl@gmail.com?subject=Agendar%20reuni%C3%B3n%20online"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Reunión online</a>
+      <a href="#reservar"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></i>Reunión online</a>
       <a href="mailto:enzotribesl@gmail.com"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></i>enzotribesl@gmail.com</a>
     </div>
   </div>
@@ -590,6 +612,12 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const eur=n=>Math.round(n).toLocaleString('es-ES')+' €';
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
+
+/* calendly: load when near */
+{const f=$('calF');if(f){const go=()=>{if(!f.src){f.src=f.dataset.src+'&embed_domain='+location.hostname;f.addEventListener('load',()=>{const l=f.parentNode.querySelector('.ld');l&&l.remove()},{once:true})}};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){go();io.disconnect()}},{rootMargin:'800px 0px'});io.observe(f)}else go();
+document.querySelectorAll('a[href="#reservar"]').forEach(a=>a.addEventListener('click',go));}}
+
 /* countdown */
 const now=new Date(),end=new Date(now.getFullYear(),11,31);
 const days=Math.max(0,Math.ceil((end-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5));
@@ -611,7 +639,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.previousElementSibling&&el.previousElementSibling.classList.contains('rv')?.08:0)+'s';RM?el.classList.add('in'):io.observe(el)});
 
 /* side index */
-const ids=['top','nosotros','pasos','objetivo','simulador','canarias','faq','contacto'];const links=[...document.querySelectorAll('.side a')];
+const ids=['top','nosotros','pasos','objetivo','simulador','canarias','faq','reservar','contacto'];const links=[...document.querySelectorAll('.side a')];
 function side(){const y=innerHeight*.45;let k=0;ids.forEach((id,i)=>{if($(id).getBoundingClientRect().top<y)k=i});
   links.forEach((a,i)=>a.classList.toggle('on',i===k));const a=links[k],ul=$('side');$('sidei').style.top=(a.offsetTop)+'px';$('sidei').style.height=a.offsetHeight+'px';
   ul.classList.toggle('on',$('top').getBoundingClientRect().bottom<innerHeight*.6&&$('contacto').getBoundingClientRect().top>innerHeight*.4)}
