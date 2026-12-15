@@ -118,6 +118,16 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:900px){.hr-t{top:84px}.c-ok{right:6%!important;top:44%}}
 @media(max-width:520px){.c-ok{width:42%!important;top:50%;padding:12px}.c-ok b{font-size:15px}}
 
+.hl .bridge{position:relative;z-index:1;color:#a9a9ab;max-width:42ch;margin:22px 0 0;font-size:clamp(14px,1.05vw,16px);line-height:1.55}
+.hl::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(70% 55% at 78% 22%,rgba(255,255,255,.10),transparent 70%),radial-gradient(40% 35% at 10% 100%,rgba(255,255,255,.05),transparent 70%)}
+.hl::after{content:"";position:absolute;right:6%;top:13%;width:min(52%,380px);aspect-ratio:96/70;background:url(mark-lg.png) center/contain no-repeat;filter:invert(1);opacity:.06;pointer-events:none}
+@media(max-width:900px){.hl{min-height:0!important;padding-bottom:48px}.hl .slg{margin-top:clamp(56px,14vw,120px)}.hl::after{top:auto;bottom:6%;right:-6%;width:56%;opacity:.05}}
+.about-in{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,5vw,80px);align-items:start}
+.about h2{font-size:clamp(32px,3.8vw,52px)}
+.sec.about{grid-template-columns:minmax(0,1fr)}
+.about-t p{color:var(--g4);font-size:clamp(16px,1.25vw,18px);line-height:1.65;margin:0 0 16px;max-width:62ch!important;width:100%}
+@media(max-width:900px){.about-in{grid-template-columns:minmax(0,1fr)}}
+
 /* trust bar */
 .trust{border-bottom:1px solid var(--g2);padding:18px clamp(24px,6vw,96px)}
 .trust ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;font-size:12.5px;color:var(--g4)}
@@ -487,7 +497,7 @@ body{background:var(--w)}
 </style>
 </head>
 <body>
-<ul class="side" id="side" aria-hidden="true"><i id="sidei"></i><li><a href="#top">Inicio</a></li><li><a href="#nosotros">Claves del proceso</a></li><li><a href="#simulador">Casos prácticos</a></li><li><a href="#canarias">Perfil del inversor</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul>
+<ul class="side" id="side" aria-hidden="true"><i id="sidei"></i><li><a href="#top">Inicio</a></li><li><a href="#nosotros">Claves del proceso</a></li><li><a href="#nosotros-eq">Quiénes somos</a></li><li><a href="#simulador">Casos prácticos</a></li><li><a href="#canarias">Perfil del inversor</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul>
 
 <div class="frame">
 <header class="hero" id="top">
@@ -495,6 +505,7 @@ body{background:var(--w)}
     <nav class="navl" aria-label="Principal"><a href="#nosotros">Claves del proceso</a><a href="#simulador">Casos prácticos</a><a href="#canarias">Perfil del inversor</a><a href="#faq">Preguntas</a></nav>
     <a class="mbrand" href="#top" aria-label="Enzo Capital Investment"><img src="mark-ec.png" alt=""><span><b>Enzo <em>Capital</em></b><small>INVESTMENT</small></span></a>
     <p class="slg" aria-hidden="true">Capital para crear. <span>Estrategia para crecer.</span></p>
+    <p class="bridge">Actuamos como puente entre el inversor y la producción, con un servicio de intermediación cercano, transparente y personal.</p>
     <div class="acts"><a class="pill w" href="#contacto" data-cta="hero">Solicitar consulta <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a><a class="pill ow" href="#simulador">Ver casos prácticos</a></div>
     <p class="urg"><span class="dot"></span> Quedan <b class="dleft">28</b> días para operar en <span class="yleft">2026</span></p>
     <p class="legal">Rentabilidad bruta del 20&nbsp;%, sujeta a los límites de tu cuota y al cumplimiento de los requisitos del Contrato de Financiación. <a href="aviso-legal/#deduccion">Condiciones</a></p>
@@ -505,7 +516,6 @@ body{background:var(--w)}
     <canvas id="blob" aria-hidden="true"></canvas>
     <h1 class="hr-t">Incentivos fiscales</h1>
     <p class="hr-b">Reducimos tu carga fiscal aprovechando incentivos fiscales del sector audiovisual y cultural.</p>
-    <div class="fc c-ok" data-d="32"><b>+15.000 €</b><small style="color:#b5b5b5;font-size:11px">Ahorro neto estimado</small><div class="w"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8.5 6.5 12 13 4"/></svg></i>20&nbsp;% de rentabilidad bruta</div></div>
   </div>
 </header>
 
@@ -537,6 +547,15 @@ body{background:var(--w)}
     <div><h2 id="rt">Rentabilidad garantizada sin precedentes</h2><p>El marco legal asegura una rentabilidad fiscal del <b>20&nbsp;%</b>, al margen del éxito comercial, en un plazo fiscalmente muy competitivo.</p></div>
   </div>
 </section>
+<section class="sec about" id="nosotros-eq" aria-labelledby="qs">
+  <div class="about-in rv">
+    <h2 id="qs">Quiénes somos</h2>
+    <div class="about-t">
+      <p>Somos un equipo con experiencia en asesorar y estructurar deducciones fiscales generadas por producciones audiovisuales y espectáculos en vivo. Así, ayudamos a nuestros inversores a reducir su carga tributaria y mejorar sus resultados, para que puedan centrarse en su negocio.</p>
+      <p>Trabajamos para que no tengas que preocuparte por nada. Colaboramos con productoras, despachos de abogados y otros profesionales, de forma flexible e independiente, siempre orientados a ti y a tus resultados.</p>
+    </div>
+  </div>
+</section>
 <section class="liq" id="simulador" aria-labelledby="si">
   <canvas id="drop" aria-hidden="true"></canvas>
   <div class="lg">
@@ -546,8 +565,8 @@ body{background:var(--w)}
     <div class="sheen" id="sheen"></div>
     <div class="ctop"><img src="mark-ec.png" alt=""><span>Enzo Capital<em>Investment</em></span></div>
     <div class="chipm"><i></i><i></i><i></i><i></i></div>
-    <div class="cnum">120<sup>%</sup></div>
-    <div class="cline">Certificado de deducción · Contrato de Financiación</div>
+    <div class="cnum">20<sup>%</sup></div>
+    <div class="cline">Incentivo fiscal · Rentabilidad bruta</div>
     <div class="cbot"><span><small>Titular</small>Tu empresa</span><span><small>Ejercicio</small><b id="cyear">2026</b></span><svg viewBox="0 0 40 24"><circle cx="13" cy="12" r="10" fill="#cfcfcf"/><circle cx="27" cy="12" r="10" fill="#7a7a7a" fill-opacity=".85"/></svg></div>
   </div></div>
     </div>
@@ -661,7 +680,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.previousElementSibling&&el.previousElementSibling.classList.contains('rv')?.08:0)+'s';RM?el.classList.add('in'):io.observe(el)});
 
 /* side index */
-const ids=['top','nosotros','simulador','canarias','faq','contacto'];const links=[...document.querySelectorAll('.side a')];
+const ids=['top','nosotros','nosotros-eq','simulador','canarias','faq','contacto'];const links=[...document.querySelectorAll('.side a')];
 function side(){const y=innerHeight*.45;let k=0;ids.forEach((id,i)=>{if($(id).getBoundingClientRect().top<y)k=i});
   links.forEach((a,i)=>a.classList.toggle('on',i===k));const a=links[k],ul=$('side');$('sidei').style.top=(a.offsetTop)+'px';$('sidei').style.height=a.offsetHeight+'px';
   const ur=ul.getBoundingClientRect();ul.classList.toggle('on',document.querySelector('.trust').getBoundingClientRect().bottom<ur.top-16&&$('contacto').getBoundingClientRect().top>ur.bottom+16)}
