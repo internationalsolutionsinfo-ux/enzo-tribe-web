@@ -38,7 +38,7 @@
    PICTURE: una escultura negra brillante en la portada y una gota blanca líquida en el simulador, renderizadas en WebGL
    COLOUR and TYPE: negro #0b0b0b, blanco #fafafa, grises; el naranja solo como punto de estado. Sora en todo, ligera en titulares
    LAYOUT: portada partida negro/blanco, índice vertical fijo, secciones en pares texto + tarjeta, simulador sobre la gota, cierre */
-:root{--k:#121417;--k2:#1a1c20;--k3:#262930;--w:#f3f4f6;--g1:#e9ebee;--g2:#dcdfe3;--acc:#ff5a1f;--acc-soft:#ffefe7;--g3:#9b9b9b;--g4:#5f5f5f;--org:#ff5a1f;--ease:cubic-bezier(.23,1,.32,1);interpolate-size:allow-keywords}
+:root{--k:#0b0b0b;--k2:#161616;--k3:#232323;--w:#fafafa;--g1:#f1f1f1;--g2:#e4e4e4;--acc:#0b0b0b;--acc-soft:#f1f1f1;--g3:#9b9b9b;--g4:#5f5f5f;--org:#ff5a1f;--ease:cubic-bezier(.23,1,.32,1);interpolate-size:allow-keywords}
 *{box-sizing:border-box;min-width:0}
 ::selection{background:var(--k);color:var(--w)}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
@@ -129,7 +129,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 @media(max-width:900px){.about-in{grid-template-columns:minmax(0,1fr)}}
 
 .out .ain{display:flex;flex-direction:column;gap:4px;cursor:text}
-.out .ain em{font-style:normal;color:var(--acc,#ff5a1f)}
+.out .ain em{font-style:normal;color:var(--g3)}
 .out .ain span{display:flex;align-items:baseline;gap:4px;font-size:clamp(20px,1.8vw,24px);font-weight:500;letter-spacing:-.02em}
 .out .ain input{all:unset;max-width:100%;min-width:0;font:inherit;border-bottom:1.5px dashed #bdbdbd;padding:2px 0;transition:border-color .2s}
 .out .ain input:focus{border-bottom-color:var(--acc,#ff5a1f)}
@@ -155,16 +155,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .hr-ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.2s var(--ease)}
 .hr:hover .hr-ph img{transform:scale(1.03)}
 .hr-ph figcaption{position:absolute;left:14px;bottom:14px;background:var(--acc);color:#fff;font-size:11.5px;font-weight:600;letter-spacing:.01em;padding:7px 12px;border-radius:8px}
-@media(max-width:900px){.hr-t{order:-1}.hr{display:flex;flex-direction:column;align-items:center;gap:22px;padding:96px 24px 44px;min-height:0!important}.hr-t,.hr-b,.hr-ph{position:relative!important;left:auto!important;top:auto!important;bottom:auto!important;translate:none!important}.hr-ph{width:min(100%,560px)}.hr-b{width:min(100%,440px)}}
-@media(max-width:520px){.hr{padding-top:84px}.mbrand img{width:48px}.mbrand b{font-size:18px}.mbrand small{letter-spacing:.26em;font-size:8px}.mbrand span{padding-left:10px}.mbrand{gap:10px}}
+@media(max-width:520px){.mbrand img{width:48px}.mbrand b{font-size:18px}.mbrand small{letter-spacing:.26em;font-size:8px}.mbrand span{padding-left:10px}.mbrand{gap:10px}}
 .lims .t{max-width:70ch!important}
-.tl::after{background:var(--acc)!important}
-.tl li.on .n{background:var(--acc)!important;color:#fff}
-.rent-n sup,.cnum sup{color:var(--acc);-webkit-text-fill-color:var(--acc)}
-.trust svg{color:var(--acc)!important}
-.pill.k:hover{background:var(--acc)!important}
-.pill.w:hover{background:var(--acc)!important;color:#fff!important}
-.hl .slg span{color:#8c9096}
 
 .navl{display:block!important;position:relative;z-index:6}
 .mbtn{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-size:13px;color:#fff;padding:9px 14px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.28);transition:background-color .2s}
@@ -176,7 +168,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .navl.open .mpanel{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .22s var(--ease)}
 .mpanel a{color:var(--k)!important;text-decoration:none;font-size:14px;padding:10px 12px;border-radius:10px}
 .mpanel a:hover{background:var(--g1)}
-.mpanel a.ai{margin-top:4px;border-top:1px solid var(--g2);border-radius:0 0 10px 10px;color:var(--acc)!important;font-weight:500}
+.mpanel a.ai{margin-top:4px;border-top:1px solid var(--g2);border-radius:0 0 10px 10px;font-weight:500}
 @media(max-width:900px){.navl{position:absolute;right:clamp(24px,3.4vw,48px);top:34px}.mpanel{left:auto;right:0;transform-origin:top right}}
 
 /* trust bar */
@@ -564,7 +556,7 @@ body{background:var(--w)}
   </div>
   <div class="hr" id="hr">
     <div class="navr"><span style="width:96px"></span><a class="logo" href="#top" aria-label="Enzo Tribe Capital Investment, inicio"><img src="mark-ec.png" alt="" width="40" height="29"><span><b>Enzo <em>Tribe</em></b><small>CAPITAL INVESTMENT</small></span></a><div class="r"><a class="pill o" href="area-inversores/" data-cta="area-inversores">Área inversores</a><a class="pill k" href="#contacto" data-cta="nav">Solicitar consulta</a></div></div>
-    <figure class="hr-ph"><img src="img/butacas.webp" srcset="img/butacas-800.webp 800w, img/butacas.webp 1294w" sizes="(max-width:900px) 84vw, 40vw" width="1294" height="808" alt="Sala de cine con butacas rojas" fetchpriority="high"><figcaption>Audiovisual · Artes escénicas · Espectáculos en vivo</figcaption></figure>
+    <canvas id="blob" aria-hidden="true"></canvas>
     <h1 class="hr-t">Incentivos fiscales</h1>
     <p class="hr-b">Reducimos tu carga fiscal aprovechando incentivos fiscales del sector audiovisual y cultural.</p>
   </div>
