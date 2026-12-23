@@ -591,19 +591,46 @@ details[open] summary::after{background-color:var(--or)}
   .jhint{display:none}
   .trust{padding:16px 20px}
 }
+
+/* hero claqueta */
+.s-hero{position:relative;height:300svh;background:#121417}
+.hero-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;place-items:center;padding:88px 20px 40px;gap:8px;background:radial-gradient(120% 90% at 50% 0,#2a2e35,#121417 60%);color:#f2f3f5}
+.spot{position:absolute;left:50%;top:-30%;width:140vmax;height:140vmax;translate:-50% 0;background:radial-gradient(closest-side,rgba(217,220,225,.10),rgba(217,220,225,.02) 55%,transparent);pointer-events:none}
+.slogan{position:relative;font-size:clamp(38px,6vw,92px);font-weight:600;letter-spacing:-.04em;text-align:center;line-height:1.02;margin:0;max-width:16ch}
+.slogan span{display:inline-block;opacity:.18;transition:opacity .5s,color .5s}
+.slogan span.on{opacity:1}
+.slogan .red.on{color:var(--or)}
+.clapstage{position:relative;width:100%;height:100%;min-height:220px;cursor:grab;touch-action:pan-y}
+.clapstage:active{cursor:grabbing}
+.clapstage canvas{position:absolute;inset:0;width:100%;height:100%}
+.hero-foot{position:relative;text-align:center}
+.hero-foot p{font-size:clamp(16px,1.5vw,20px);color:#c9ccd2;max-width:40ch;margin:0 auto 22px;font-weight:500}
+.hero-foot .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.hero-foot .seal{font-size:12.5px!important;color:#8b9099!important;margin:18px auto 0!important;max-width:none!important}
+.pill.gh{background:rgba(255,255,255,.08);color:#fff;border:0}
+.pill.gh:hover{background:rgba(255,255,255,.16)}
+.cue{position:absolute;right:max(5vw,20px);bottom:40px;font-size:13px;color:#8b9099;display:grid;justify-items:center;gap:8px}
+.cue i{width:1px;height:40px;background:linear-gradient(#8b9099,transparent)}
+@media(max-width:700px){.cue{display:none}.hero-pin{padding:80px 16px 28px}.s-hero{height:240svh}}
 </style>
 </head>
 <body>
-<ul class="side" id="side" aria-hidden="true"><i id="sidei"></i><li><a href="#top">Inicio</a></li><li><a href="#condiciones">Condiciones</a></li><li><a href="#nosotros-eq">Quiénes somos</a></li><li><a href="#simulador">Casos prácticos</a></li><li><a href="#canarias">Perfil del inversor</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul>
+<ul class="side" id="side" aria-hidden="true"><i id="sidei"></i><li><a href="#top">Inicio</a></li><li><a href="#nosotros">Claves del proceso</a></li><li><a href="#condiciones">Condiciones</a></li><li><a href="#nosotros-eq">Quiénes somos</a></li><li><a href="#simulador">Casos prácticos</a></li><li><a href="#canarias">Perfil del inversor</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul>
 
 <div class="frame">
 <header class="tb"><a class="logo" href="#top" aria-label="Enzo Tribe Capital Investment, inicio"><img src="../mark-ec.png" alt="" width="40" height="29"><span><b>Enzo <em>Tribe</em></b><small>CAPITAL INVESTMENT</small></span></a>
-  <div class="tbr"><nav class="navl" aria-label="Principal"><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel">Menú <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="mpanel" id="mpanel"><a href="#top">Inicio</a><a href="#condiciones">Condiciones y límites</a><a href="#nosotros-eq">Quiénes somos</a><a href="#simulador">Casos prácticos</a><a href="#canarias">Perfil del inversor</a><a href="#faq">Preguntas frecuentes</a><a href="#contacto">Contacto</a><a href="../area-inversores/" class="ai">Área inversores</a></div></nav><a class="pill or tbc" href="#contacto" data-cta="nav">Solicitar consulta</a></div></header>
-<section class="seq" id="top" aria-label="Claves del proceso">
-  <div class="jpin"><img class="jl on" src="img/proyector.webp" srcset="img/proyector-800.webp 800w, img/proyector.webp 1300w" sizes="100vw" alt="Proyector de cine con el haz de luz encendido" fetchpriority="high"><img class="jl" src="img/rodaje.webp" srcset="img/rodaje-800.webp 800w, img/rodaje.webp 1300w" sizes="100vw" alt="Equipo de rodaje en un plató" loading="lazy"><img class="jl" src="img/firma.webp" srcset="img/firma-800.webp 800w, img/firma.webp 1300w" sizes="100vw" alt="Manos firmando un contrato" loading="lazy"><img class="jl" src="img/bobina.webp" srcset="img/bobina-800.webp 800w, img/bobina.webp 1300w" sizes="100vw" alt="Bobina de película de cine" loading="lazy"><img class="jl" src="img/lente.webp" srcset="img/lente-800.webp 800w, img/lente.webp 1300w" sizes="100vw" alt="Lente de una cámara de cine" loading="lazy"><img class="jl" src="img/butacas.webp" srcset="img/butacas-800.webp 800w, img/butacas.webp 1300w" sizes="100vw" alt="Sala de cine con butacas rojas" loading="lazy"><div class="jsh" aria-hidden="true"></div>
-    <div class="jcaps" aria-live="polite"><div class="jc on" data-k="0"><h1 class="jt">Capital para crear. <span>Estrategia para crecer.</span></h1><p class="jp">Incentivos fiscales en producción audiovisual, artes escénicas y espectáculos en vivo.</p><div class="jacts"><a class="pill or" href="#contacto" data-cta="hero">Solicitar consulta</a><a class="lnk" href="#simulador">Ver casos prácticos</a></div></div><div class="jc" data-k="1"><small>Paso 1 de 5</small><h2 class="jt">Inicio de la obra por parte de la productora</h2></div><div class="jc" data-k="2"><small>Paso 2 de 5</small><h2 class="jt">Firma del Contrato de Financiación</h2></div><div class="jc" data-k="3"><small>Paso 3 de 5</small><h2 class="jt">Realización de la aportación</h2></div><div class="jc" data-k="4"><small>Paso 4 de 5</small><h2 class="jt">Calificación de la obra</h2></div><div class="jc" data-k="5"><small>Paso 5 de 5</small><h2 class="jt">Traspaso de la deducción</h2><p class="jp">Se traspasan los créditos fiscales al inversor para su aplicación: <b>20&nbsp;% de rentabilidad fiscal</b>.</p><div class="jacts"><a class="pill or" href="#contacto" data-cta="seq">Solicitar consulta</a></div></div></div>
-    <div class="jbar" aria-hidden="true"><i id="jbar"></i></div>
-    <p class="jhint" aria-hidden="true">Desliza para ver el proceso</p>
+  <div class="tbr"><nav class="navl" aria-label="Principal"><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel">Menú <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="mpanel" id="mpanel"><a href="#top">Inicio</a><a href="#nosotros">Claves del proceso</a><a href="#condiciones">Condiciones y límites</a><a href="#nosotros-eq">Quiénes somos</a><a href="#simulador">Casos prácticos</a><a href="#canarias">Perfil del inversor</a><a href="#faq">Preguntas frecuentes</a><a href="#contacto">Contacto</a><a href="../area-inversores/" class="ai">Área inversores</a></div></nav><a class="pill or tbc" href="#contacto" data-cta="nav">Solicitar consulta</a></div></header>
+<section class="s-hero" id="top" aria-label="Portada">
+  <div class="hero-pin">
+    <div class="spot" id="spot"></div>
+    <h1 class="slogan" id="slogan"><span>Capital</span> <span>para crear.</span> <span class="red">Estrategia para crecer.</span></h1>
+    <div class="clapstage" id="stage" aria-hidden="true"><canvas id="gl"></canvas></div>
+    <div class="hero-foot" id="heroFoot">
+      <p>Incentivos fiscales en producción audiovisual, artes escénicas y espectáculos en vivo.</p>
+      <div class="cta"><a class="pill or" href="#contacto" data-cta="hero">Solicitar consulta</a><a class="pill gh" href="#simulador">Ver casos prácticos</a></div>
+      <p class="seal">Contrato de Financiación · Comunicación ante la AEAT · Sin riesgo de taquilla</p>
+    </div>
+    <div class="cue" id="cue">Desliza<i></i></div>
   </div>
 </section>
 
@@ -612,7 +639,7 @@ details[open] summary::after{background-color:var(--or)}
   <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Contrato de Financiación</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Comunicado ante la AEAT</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Audiovisual, artes escénicas y espectáculos en vivo</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Sin riesgo de taquilla</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Primera consulta sin compromiso</li></ul>
   <p class="tnote">«Sin riesgo de taquilla»: tu deducción no depende de la recaudación de la obra, sino de que la producción cumpla los requisitos legales. <a href="../aviso-legal/#deduccion">Ver condiciones</a></p>
 </section>
-<section class="how" id="nosotros" hidden aria-labelledby="ns">
+<section class="how" id="nosotros" aria-labelledby="ns">
   <div class="how-h rv">
     <div><h2 id="ns">Claves del proceso</h2></div>
   </div>
@@ -777,12 +804,55 @@ nv.querySelectorAll('.mpanel a').forEach(a=>a.addEventListener('click',()=>set(f
 document.addEventListener('click',e=>{if(!nv.contains(e.target))set(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nv.classList.contains('open')){set(false);bt.focus()}});}}
 
-/* v3: secuencia y barra superior */
-{const sq=document.querySelector('.seq'),ims=[...document.querySelectorAll('.jl')],cs=[...document.querySelectorAll('.jc')],bar=$('jbar'),tb=document.querySelector('.tb');let cur=0;
- const upd=()=>{const r=sq.getBoundingClientRect(),tot=sq.offsetHeight-innerHeight,p=Math.min(1,Math.max(0,-r.top/tot));const k=Math.min(ims.length-1,Math.floor(p*ims.length*.999));
-  if(k!==cur){ims[cur].classList.remove('on');cs[cur].classList.remove('on');ims[k].classList.add('on');cs[k].classList.add('on');cur=k}
-  bar.style.width=(p*100)+'%';tb.classList.toggle('solid',r.bottom<70)};
- addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();}
+
+/* v3: claqueta 3D y portada con scroll */
+{const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
+function Spring(x,r=.35,d=1){this.x=x;this.v=0;this.t=x;this.w=2*Math.PI/r;this.z=d}
+Spring.prototype.step=function(dt){const a=-2*this.z*this.w*this.v-this.w*this.w*(this.x-this.t);this.v+=a*dt;this.x+=this.v*dt};
+const stage=$('stage'),gl=$('gl'),hero=document.querySelector('.s-hero'),tb=document.querySelector('.tb');let clap=null;
+if(window.THREE&&!RM){try{
+  const R=new THREE.WebGLRenderer({canvas:gl,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,13);
+  scene.add(new THREE.AmbientLight(0xffffff,.35));
+  const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(-4,6,8);scene.add(key);
+  const rim=new THREE.PointLight(0xff5a1f,1.3,30);rim.position.set(6,-2,-3);scene.add(rim);
+  const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t};
+  const stripes=tex(1024,128,(g,w,h)=>{g.fillStyle='#d9dce1';g.fillRect(0,0,w,h);g.fillStyle='#121417';for(let x=-h;x<w+h;x+=128){g.beginPath();g.moveTo(x,h);g.lineTo(x+64,h);g.lineTo(x+64+h,0);g.lineTo(x+h,0);g.fill()}});
+  const slate=tex(1024,720,(g,w,h)=>{g.fillStyle='#121417';g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=4;
+    const L=(x1,y1,x2,y2)=>{g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
+    L(40,250,w-40,250);L(40,470,w-40,470);L(w/2,250,w/2,470);L(40,600,w-40,600);
+    g.fillStyle='#f5f5f7';g.font='800 120px Montserrat, sans-serif';g.fillText('ENZO TRIBE',48,180);
+    g.font='600 34px Montserrat, sans-serif';g.fillStyle='#9a9fa8';g.fillText('Escena',60,300);g.fillText('Rentabilidad fiscal',w/2+20,300);g.fillText('Ejercicio 2026 · Art. 39.7 LIS',60,650);
+    g.fillStyle='#f5f5f7';g.font='800 110px Montserrat, sans-serif';g.fillText('2026',60,420);g.fillStyle='#ff5a1f';g.fillText('20 %',w/2+20,420);
+    g.fillStyle='#9a9fa8';g.font='600 30px Montserrat, sans-serif';g.fillText('Capital Investment',60,560)});
+  const dark=new THREE.MeshStandardMaterial({color:0x1d2025,roughness:.32,metalness:.55});
+  const group=new THREE.Group();scene.add(group);
+  const board=new THREE.Mesh(new THREE.BoxGeometry(4.4,3.1,.16),[dark,dark,dark,dark,new THREE.MeshStandardMaterial({map:slate,roughness:.6}),dark]);group.add(board);
+  const stripeMat=new THREE.MeshStandardMaterial({map:stripes,roughness:.5});
+  const bar=new THREE.Mesh(new THREE.BoxGeometry(4.4,.55,.18),[dark,dark,dark,dark,stripeMat,dark]);bar.position.y=1.85;group.add(bar);
+  const hinge=new THREE.Group();hinge.position.set(-2.2,2.15,0);group.add(hinge);
+  const stick=new THREE.Mesh(new THREE.BoxGeometry(4.4,.55,.18),[dark,dark,dark,dark,stripeMat,dark]);stick.position.set(2.2,.28,0);hinge.add(stick);
+  const pin=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.4,24),new THREE.MeshStandardMaterial({color:0xd9dce1,metalness:.9,roughness:.25}));pin.rotation.x=Math.PI/2;pin.position.set(-2.05,2.15,0);group.add(pin);
+  const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1?14.5:10.5;cam.updateProjectionMatrix()};
+  new ResizeObserver(fit).observe(stage);fit();
+  const ry=new Spring(-.5,.5,1),rx=new Spring(.12,.5,1),open=new Spring(.55,.25,.8);let drag=null;
+  stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,ry:ry.x,rx:rx.x}});
+  stage.addEventListener('pointermove',e=>{if(!drag)return;ry.x=ry.t=drag.ry+(e.clientX-drag.x)/180;rx.x=rx.t=cl(drag.rx+(e.clientY-drag.y)/300,-.6,.6);ry.v=rx.v=0});
+  const up=()=>{drag=null};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
+  clap={R,scene,cam,group,hinge,ry,rx,open,get dragging(){return!!drag}};
+}catch(err){clap=null}}
+const hp=new Spring(0,.45,1);let last=performance.now();
+function hframe(){const now=performance.now(),dt=Math.min((now-last)/1000,1/30);last=now;
+  const r=hero.getBoundingClientRect();hp.t=cl(-r.top/(r.height-innerHeight));hp.step(dt);const p=RM?1:hp.x;
+  tb.classList.toggle('solid',r.bottom<70);
+  const sl=$('slogan').children;sl[0].classList.add('on');sl[1].classList.toggle('on',p>.15||RM);sl[2].classList.toggle('on',p>.38||RM);
+  if(!RM){$('heroFoot').style.opacity=1-seg(p,.72,.96);$('heroFoot').style.transform=`translateY(${seg(p,.72,1)*-40}px)`;$('slogan').style.opacity=1-seg(p,.8,1);$('spot').style.opacity=1-seg(p,.6,1);$('cue').style.opacity=1-seg(p,0,.12)}
+  if(clap&&r.bottom>0){if(!clap.dragging){clap.ry.t=lerp(-.5,.35,seg(p,0,.6))+Math.sin(now*.0006)*.06;clap.rx.t=.12+Math.sin(now*.0008)*.03}
+    clap.open.t=p<.4?lerp(.55,.7,seg(p,0,.4)):0;[clap.ry,clap.rx,clap.open].forEach(sp=>sp.step(dt));
+    clap.group.rotation.set(clap.rx.x,clap.ry.x,0);clap.hinge.rotation.z=clap.open.x;
+    const sc=lerp(1,.75,seg(p,.6,1));clap.group.scale.set(sc,sc,sc);clap.group.position.y=lerp(-.85,.2,seg(p,.6,1));clap.R.render(clap.scene,clap.cam)}
+  requestAnimationFrame(hframe)}
+requestAnimationFrame(hframe);}
 
 /* countdown */
 const now=new Date(),end=new Date(now.getFullYear(),11,31);
@@ -805,7 +875,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.previousElementSibling&&el.previousElementSibling.classList.contains('rv')?.08:0)+'s';RM?el.classList.add('in'):io.observe(el)});
 
 /* side index */
-const ids=['top','condiciones','nosotros-eq','simulador','canarias','faq','contacto'];const links=[...document.querySelectorAll('.side a')];
+const ids=['top','nosotros','condiciones','nosotros-eq','simulador','canarias','faq','contacto'];const links=[...document.querySelectorAll('.side a')];
 function side(){const y=innerHeight*.45;let k=0;ids.forEach((id,i)=>{if($(id).getBoundingClientRect().top<y)k=i});
   links.forEach((a,i)=>a.classList.toggle('on',i===k));const a=links[k],ul=$('side');$('sidei').style.top=(a.offsetTop)+'px';$('sidei').style.height=a.offsetHeight+'px';
   const ur=ul.getBoundingClientRect();ul.classList.toggle('on',document.querySelector('.trust').getBoundingClientRect().bottom<ur.top-16&&$('contacto').getBoundingClientRect().top>ur.bottom+16)}
