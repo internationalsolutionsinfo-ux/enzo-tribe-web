@@ -605,10 +605,12 @@ details[open] summary::after{background-color:var(--or)}
 .pasos .pn{margin:3px 0 0}.pasos h3{font-size:17px}}
 
 /* justificado */
-.sec p,.how p,.rent p,.lims li,.keys p,.about p,.faq p,.ct p,.liq p,#canarias p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3}
+.sec p,.how p,.rent p,.lims li,.keys p,.about p,.faq p,.ct p,.liq p,#canarias p{text-align:justify;-webkit-hyphens:manual;hyphens:manual;overflow-wrap:normal}
 .hero-foot p,.cnt,.ct .seg,.seal,small{text-align:inherit}
 .hero-foot p{text-align:center}
 .pasos p{text-align:left;hyphens:manual}
+.jline{display:block;text-align:justify;text-align-last:justify}
+@media(max-width:600px){.about p{font-size:15px!important;line-height:1.6}}
 @media(max-width:600px){.keys p{text-align:left;hyphens:manual}}
 @media(max-width:600px){.seg.s3 button{font-size:11px;padding:0 4px;line-height:1.15}}
 /* portada nueva (limitada a .ph/.phh) */
@@ -926,6 +928,33 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nv.classList.contai
 
 
 
+/* justificado sin cortar palabras: en cada ancho de pantalla se eligen los saltos de línea de cada párrafo para que el espacio entre palabras quede lo más igualado posible */
+{const SEL='.sec p,.how p,.rent p,.lims li,.keys p,.about p,.faq p,.ct p,.liq p,#canarias p';
+const cx=document.createElement('canvas').getContext('2d');
+function words(el){const out=[],tw=document.createTreeWalker(el,NodeFilter.SHOW_TEXT),r=document.createRange();let n;
+  while(n=tw.nextNode()){const re=/\S+/g;let m;while(m=re.exec(n.textContent)){r.setStart(n,m.index);r.setEnd(n,m.index+m[0].length);out.push({n,s:m.index,e:m.index+m[0].length,w:r.getBoundingClientRect().width})}}return out}
+function dp(ws,W,sp,d){const N=ws.length,best=new Array(N+1).fill(Infinity),from=new Array(N+1).fill(0),mr=new Array(N+1).fill(0);best[0]=0;
+  for(let j=1;j<=N;j++){let sum=0;for(let i=j-1;i>=0;i--){sum+=ws[i].w+d*ws[i].c;const k=j-1-i,nat=sum+k*(sp+d);if(nat>W-1&&k>0)break;
+    let c,r=0;if(j===N)c=0;else if(k===0)c=1e15;else{r=Math.min((W-nat)/(k*(sp+d)),20);c=Math.pow(r,6)*10+1}
+    if(best[i]+c<best[j]){best[j]=best[i]+c;from[j]=i;mr[j]=Math.max(mr[i],r)}}}
+  const lines=[];for(let j=N;j>0;j=from[j])lines.unshift([from[j],j-1]);return {lines,m:mr[N]}}
+function lay(el){
+  if(el._jo!==undefined&&el.innerHTML===el._jout)el.innerHTML=el._jo;el._jo=el.innerHTML;el._jout=null;el.style.letterSpacing='';
+  const cs=getComputedStyle(el);if(cs.textAlign!=='justify'||!el.offsetParent)return;
+  const W=el.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),fs=parseFloat(cs.fontSize),ls0=parseFloat(cs.letterSpacing)||0;cx.font=cs.fontWeight+' '+cs.fontSize+' '+cs.fontFamily;
+  const sp=cx.measureText(' ').width+ls0+(parseFloat(cs.wordSpacing)||0);
+  const ws=words(el),N=ws.length;if(N<4)return;ws.forEach(w=>w.c=w.e-w.s);
+  let pick=null;for(const e of [0,-.005,.005,-.01,.01,-.015,.015,-.02]){const R=dp(ws,W,sp,e*fs);if(!pick||R.m<pick.m-.05)pick={...R,e};if(pick.m<.8)break}
+  if(pick.lines.length<2)return;if(pick.e)el.style.letterSpacing=(ls0/fs+pick.e)+'em';
+  const r=document.createRange();
+  for(let q=pick.lines.length-2;q>=0;q--){const [i,j]=pick.lines[q];r.setStart(ws[i].n,ws[i].s);r.setEnd(ws[j].n,ws[j].e);
+    const f=r.extractContents(),s2=document.createElement('span');s2.className='jline';s2.appendChild(f);r.insertNode(s2)}
+  el._jout=el.innerHTML}
+function tune(){document.querySelectorAll(SEL).forEach(el=>{try{lay(el)}catch(e){}})}
+let tw=0,tT;const go=()=>{if(innerWidth===tw)return;tw=innerWidth;tune()};
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{go();setTimeout(()=>{tw=0;go()},800)});
+addEventListener('resize',()=>{clearTimeout(tT);tT=setTimeout(go,200)});
+document.addEventListener('click',e=>{if(e.target.closest('#faqL,[data-fd],.seg,.ctseg'))setTimeout(()=>{tw=0;go()},350)});}
 /* countdown */
 const now0=new Date(),FY=Math.max(2027,now0.getFullYear()),now=now0.getFullYear()<FY?new Date(FY,0,1):now0,end=new Date(FY,11,31);
 const days=Math.max(0,Math.ceil((end-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5));
