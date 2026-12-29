@@ -728,6 +728,19 @@ details[open] summary::after{background-color:var(--or)}
 }.ph{background:var(--paper)}.phh{position:sticky}
 .ph h1{margin:0}
 .ph h1{text-wrap:nowrap}
+
+/* aportación con barra deslizante */
+.ain{cursor:default}.ain b{font-size:clamp(20px,1.8vw,24px);font-weight:500;letter-spacing:-.02em}
+.aslide{margin:16px 0 4px}
+.aslide input{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:none;margin:0;cursor:pointer;touch-action:pan-y}
+.aslide input::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:linear-gradient(var(--or,#ff5a1f),var(--or,#ff5a1f)) 0/var(--f,50%) 100% no-repeat,#dcdcdc}
+.aslide input::-moz-range-track{height:6px;border-radius:3px;background:#dcdcdc}
+.aslide input::-moz-range-progress{height:6px;border-radius:3px;background:var(--or,#ff5a1f)}
+.aslide input::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:#0b0b0b;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25);transition:transform .15s}
+.aslide input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:#0b0b0b;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.aslide input:active::-webkit-slider-thumb{transform:scale(1.12)}
+.aslide input:focus-visible{outline:2px solid var(--or,#ff5a1f);outline-offset:4px;border-radius:4px}
+.aslide-l{display:flex;justify-content:space-between;font-size:12px;color:var(--g4);margin-top:2px}
 </style>
 </head>
 <body>
@@ -836,9 +849,10 @@ details[open] summary::after{background-color:var(--or)}
       <p class="cdesc" id="cs-d"></p>
       <div class="out">
         <div class="k"><span><small id="cs-kl"></small><b id="cs-k"></b></span><small id="cs-kn"></small></div>
-        <label class="ain"><small>Aportación <em>(edítala)</em></small><span><input id="cs-a" type="text" inputmode="numeric" autocomplete="off" aria-label="Importe de la aportación en euros"> €</span></label>
+        <div class="ain"><small>Aportación <em>(desliza)</em></small><b id="cs-av"></b></div>
         <div><small>Deducción</small><b id="cs-b"></b></div>
       </div>
+      <div class="aslide"><input id="cs-a" type="range" min="0" max="1000" step="1" aria-label="Importe de la aportación"><div class="aslide-l"><span>5.000 €</span><span>1.000.000 €</span></div></div>
       <div class="cbars" id="cs-bars"></div>
       <button class="pill k" type="button" id="want" style="width:100%;min-height:48px;margin:18px 0 12px">Quiero mi caso <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
       <p class="simnote">Ejemplos orientativos, no constituyen simulación personalizada ni promesa de rentabilidad. La deducción está sujeta a los requisitos y límites legales.</p>
@@ -1057,16 +1071,18 @@ const CS=[null,
 const fmt=n=>Math.round(n).toLocaleString('es-ES',{useGrouping:true}).replace(/(\d)(?=(\d{3})+$)/g,'$1.');
 const eurf=n=>fmt(n)+' €';
 let ci=1;
-function renderCase(){const c=CS[ci],a=c.a,b=a*1.2;$('cs-a').style.width=Math.max(3,$('cs-a').value.length+.6)+'ch';
+const AMIN=5000,AMAX=1000000;
+const toA=v=>{const x=v/1000,n=AMIN+(AMAX-AMIN)*x*x;return n<100000?Math.round(n/1000)*1000:Math.round(n/5000)*5000};
+const toV=a=>Math.round(Math.sqrt(Math.max(0,(a-AMIN)/(AMAX-AMIN)))*1000);
+function paint(){const r=$('cs-a');r.style.setProperty('--f',(r.value/10)+'%')}
+function renderCase(){const c=CS[ci],a=c.a,b=a*1.2;$('cs-av').textContent=eurf(a);
+  $('cs-a').setAttribute('aria-valuetext',eurf(a));paint();
   $('cs-k').textContent='≈ '+eurf(Math.round(a*c.r/100)*100);$('cs-b').textContent=eurf(b);
   $('cs-bars').innerHTML=[['Aportación',83.3,eurf(a)],['Deducción',100,eurf(b),1]].map(x=>`<div class="cbar${x[3]?' g':''}"><span>${x[0]}</span><div class="tr"><i data-w="${x[1]}" style="width:${x[1]}%">${x[2]}</i></div></div>`).join('')}
 function showCase(i){ci=i;const c=CS[i];document.querySelectorAll('[data-cs]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.cs===i));
-  $('cs-d').textContent=c.d;$('cs-kl').textContent=c.kl;$('cs-kn').textContent='Estimación orientativa según el ejemplo';$('cs-a').value=fmt(c.a);renderCase()}
+  $('cs-d').textContent=c.d;$('cs-kl').textContent=c.kl;$('cs-kn').textContent='Estimación orientativa según el ejemplo';$('cs-a').value=toV(c.a);renderCase()}
 document.querySelectorAll('[data-cs]').forEach(b=>b.addEventListener('click',()=>showCase(+b.dataset.cs)));
-$('cs-a').addEventListener('input',e=>{const d=e.target.value.replace(/\D/g,'').slice(0,9);const n=+d||0;CS[ci].a=Math.min(n,100000000);
-  const pos=e.target.value.length-e.target.selectionStart;e.target.value=d?fmt(n):'';try{const p=Math.max(0,e.target.value.length-pos);e.target.setSelectionRange(p,p)}catch(_){}
-  renderCase()});
-$('cs-a').addEventListener('blur',e=>{if(!CS[ci].a){CS[ci].a=ci===2?50000:100000;e.target.value=fmt(CS[ci].a);renderCase()}});
+$('cs-a').addEventListener('input',e=>{CS[ci].a=toA(+e.target.value);renderCase()});
 showCase(1);
 
 /* ---------- what we finance ---------- */
