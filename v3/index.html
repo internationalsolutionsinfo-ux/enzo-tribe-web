@@ -26,12 +26,12 @@
 {"@type":"Question","name":"¿Cuál es la rentabilidad?","acceptedAnswer":{"@type":"Answer","text":"Una rentabilidad fiscal del 20 %, en forma de reducción en tu impuesto. Es aplicable en el año de la inversión y, en caso de exceder tu cuota, puedes aplicártela en los 15 ejercicios siguientes."}},
 {"@type":"Question","name":"¿Plazo para aplicarme la deducción?","acceptedAnswer":{"@type":"Answer","text":"La deducción se aplica en el ejercicio en que haces la aportación. Si supera el límite de tu cuota, puedes aplicar el resto en los 15 ejercicios siguientes."}},
 {"@type":"Question","name":"¿Quién puede invertir en cine con deducción fiscal?","acceptedAnswer":{"@type":"Answer","text":"Sociedades en Impuesto sobre Sociedades y personas físicas con actividad económica en IRPF."}},
-{"@type":"Question","name":"¿Hasta cuándo puedo invertir para deducir este año?","acceptedAnswer":{"@type":"Answer","text":"El contrato, la aportación y la comunicación a la AEAT deben estar hechos antes del 31 de diciembre del ejercicio en el que quieres aplicar la deducción."}}]}
+{"@type":"Question","name":"¿Hasta cuándo puedo invertir para deducir este año?","acceptedAnswer":{"@type":"Answer","text":"El contrato, la aportación y la comunicación a la AEAT deben estar formalizados antes del 31 de diciembre del ejercicio en el que quieres aplicar la deducción."}}]}
 ]}
 </script>
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Opción 4 · Monocromo fintech
    VOICE: banca privada moderna: limpia, táctil, segura
@@ -592,27 +592,6 @@ details[open] summary::after{background-color:var(--or)}
   .trust{padding:16px 20px}
 }
 
-/* hero claqueta */
-.s-hero{position:relative;height:300svh;background:#121417}
-.hero-pin{position:sticky;top:0;height:100svh;overflow:hidden;display:grid;grid-template-rows:auto minmax(0,1fr) auto;place-items:center;padding:88px 20px 40px;gap:8px;background:radial-gradient(120% 90% at 50% 0,#2a2e35,#121417 60%);color:#f2f3f5}
-.spot{position:absolute;left:50%;top:-30%;width:140vmax;height:140vmax;translate:-50% 0;background:radial-gradient(closest-side,rgba(217,220,225,.10),rgba(217,220,225,.02) 55%,transparent);pointer-events:none}
-.slogan{position:relative;font-size:clamp(38px,6vw,92px);font-weight:600;letter-spacing:-.04em;text-align:center;line-height:1.02;margin:0;max-width:16ch}
-.slogan span{display:inline-block;opacity:.18;transition:opacity .5s,color .5s}
-.slogan span.on{opacity:1}
-.slogan .red.on{color:var(--or)}
-.clapstage{position:relative;width:100%;height:100%;min-height:220px;cursor:grab;touch-action:pan-y}
-.clapstage:active{cursor:grabbing}
-.clapstage canvas{position:absolute;inset:0;width:100%;height:100%}
-.hero-foot{position:relative;text-align:center}
-.hero-foot p{font-size:clamp(16px,1.5vw,20px);color:#c9ccd2;max-width:40ch;margin:0 auto 22px;font-weight:500}
-.hero-foot .cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-.hero-foot .seal{font-size:12.5px!important;color:#8b9099!important;margin:18px auto 0!important;max-width:none!important}
-.pill.gh{background:rgba(255,255,255,.08);color:#fff;border:0}
-.pill.gh:hover{background:rgba(255,255,255,.16)}
-.cue{position:absolute;right:max(5vw,20px);bottom:40px;font-size:13px;color:#8b9099;display:grid;justify-items:center;gap:8px}
-.cue i{width:1px;height:40px;background:linear-gradient(#8b9099,transparent)}
-@media(max-width:700px){.cue{display:none}.hero-pin{padding:80px 16px 28px}.s-hero{height:240svh}}
-
 /* pasos estáticos */
 .pasos{list-style:none;margin:clamp(32px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:0 clamp(20px,2.4vw,36px)}
 .pasos li{border-top:1px solid var(--k);padding-top:18px}
@@ -623,33 +602,172 @@ details[open] summary::after{background-color:var(--or)}
 .pasos li{display:grid;grid-template-columns:40px minmax(0,1fr);gap:8px;border-top:1px solid var(--g2);padding:16px 0}
 .pasos li:last-child{border-bottom:1px solid var(--g2)}
 .pasos .pn{margin:3px 0 0}.pasos h3{font-size:17px}}
+
+/* justificado */
+.sec p,.how p,.rent p,.lims li,.keys p,.about p,.faq p,.ct p,.liq p,#canarias p{text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3}
+.hero-foot p,.cnt,.ct .seg,.seal,small{text-align:inherit}
+.hero-foot p{text-align:center}
+@media(max-width:600px){.keys p{text-align:left;hyphens:manual}}
+@media(max-width:600px){.seg.s3 button{font-size:11px;padding:0 4px;line-height:1.15}}
+/* portada nueva (limitada a .ph/.phh) */
+.ph,.phh{--ink:#121417;--mist:#d9dce1;--paper:#eceef1;--line:rgba(18,20,23,.14);--org:#ff5a1f;--org2:#e04a12;--ease:cubic-bezier(.23,1,.32,1);--u:min(1vw,1.82svh,22px)}
+.ph *,.phh *{box-sizing:border-box;min-width:0}
+.ph,.phh{margin:0;background:var(--paper);color:var(--ink);color-scheme:light;font:16px/1.55 Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.ph h1,.phh h1,.ph p,.phh p,.ph ul,.phh ul{margin:0;padding:0}
+.ph a,.phh a{color:inherit}
+.ph .wrap,.phh .wrap{max-width:calc(100*var(--u));margin:0 auto;padding:0 clamp(20px,4vw,72px);width:100%}
+.ph .btn,.phh .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 15px Montserrat,sans-serif;text-decoration:none;cursor:pointer;background:var(--org);color:var(--ink);transition:background-color .15s ease,transform .16s var(--ease)}
+.ph .btn:active,.phh .btn:active{transform:scale(.97)}
+.ph .btn svg,.phh .btn svg{width:16px;height:16px;transition:translate .2s var(--ease)}
+@media(hover:hover) and (pointer:fine){.ph .btn:hover,.phh .btn:hover{background:var(--org2)}
+.ph .btn:hover svg,.phh .btn:hover svg{translate:3px 0}
+.ph .ul:hover,.phh .ul:hover{background-size:100% 1px}
+}.ph a:focus-visible,.phh a:focus-visible,.ph button:focus-visible,.phh button:focus-visible{outline:2px solid var(--org);outline-offset:3px}
+.ph .ul,.phh .ul{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .25s var(--ease)}
+.phh{position:sticky;top:0;z-index:20;background:rgba(236,238,241,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.ph .pbar,.phh .pbar{display:flex;align-items:center;gap:10px;height:72px}
+.ph .plogo,.phh .plogo{display:flex;align-items:center;gap:12px;text-decoration:none;line-height:1.05;margin-right:auto}
+.ph .plogo img,.phh .plogo img{width:42px;height:auto;filter:invert(1)}
+.ph .plogo span,.phh .plogo span{border-left:1px solid currentColor;padding-left:12px;font-size:17px;white-space:nowrap}
+.ph .plogo small,.phh .plogo small{display:block;font-size:7.5px;letter-spacing:.42em;margin-top:4px}
+.ph .pnav,.phh .pnav{position:relative}
+.ph .pmbtn,.phh .pmbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px rgba(18,20,23,.32);color:inherit;font:500 14px Montserrat,sans-serif;cursor:pointer;transition:background-color .2s}
+.ph .pmbtn:hover,.phh .pmbtn:hover,.ph .pmbtn[aria-expanded=true],.phh .pmbtn[aria-expanded=true]{background:rgba(18,20,23,.07)}
+.ph .pmbtn svg,.phh .pmbtn svg{width:14px;height:14px;transition:transform .25s var(--ease)}
+.ph .pmbtn[aria-expanded=true] svg,.phh .pmbtn[aria-expanded=true] svg{transform:rotate(180deg)}
+.ph .ppanel,.phh .ppanel{position:absolute;right:0;top:calc(100% + 10px);min-width:240px;display:grid;padding:8px;background:#fff;border-radius:16px;box-shadow:0 24px 60px -20px rgba(18,20,23,.45);opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity .18s ease,transform .22s var(--ease),visibility 0s .22s}
+.ph .open .ppanel,.phh .open .ppanel{opacity:1;visibility:visible;transform:none;transition:opacity .18s ease,transform .22s var(--ease)}
+.ph .ppanel a,.phh .ppanel a{text-decoration:none;font-size:14px;font-weight:500;padding:10px 12px;border-radius:10px}
+.ph .ppanel a:hover,.phh .ppanel a:hover{background:var(--paper)}
+.ph .ppanel a.ai,.phh .ppanel a.ai{margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 10px 10px;font-weight:600}
+.ph .pbar .btn,.phh .pbar .btn{min-height:46px;font-size:14px}
+@media(max-width:760px){.ph .pbar .btn,.phh .pbar .btn{display:none}
+}.ph .zhero,.phh .zhero{height:145svh;margin-top:-72px}
+.ph .zpin,.phh .zpin{position:sticky;top:0;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:88px 0 clamp(20px,4svh,64px)}
+.ph .top,.phh .top{display:grid;grid-template-columns:var(--c,34%) minmax(0,1fr);gap:0;align-items:end}
+.ph .ask p,.phh .ask p{font-size:15px;font-weight:500;max-width:32ch;margin-bottom:16px}
+.ph h1,.phh h1{font-size:clamp(28px,4.8vw,70px);font-weight:600;letter-spacing:-.035em;line-height:1.08;white-space:nowrap}
+.ph h1 span,.phh h1 span{display:block}
+.ph h1 .o,.phh h1 .o{color:var(--org2)}
+.ph .word,.phh .word{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(8px,1.4vw,20px);margin-top:clamp(28px,min(6vw,7.5svh),80px)}
+.ph .word span,.phh .word span{font-weight:700;font-size:calc(13*var(--u));line-height:.78;letter-spacing:-.04em;display:block}
+.ph .word>span,.phh .word>span,.ph h1,.phh h1,.ph .ask,.phh .ask,.ph .facts,.phh .facts{will-change:transform,opacity}
+.ph .zframe,.phh .zframe{height:calc(9.8*var(--u));min-width:72px;background:var(--ink);border-radius:6px;position:relative;overflow:hidden;display:grid;place-items:center}
+.ph .zframe::before,.phh .zframe::before,.ph .zframe::after,.phh .zframe::after{content:"";position:absolute;left:0;right:0;height:12px;z-index:2;background:radial-gradient(circle,var(--paper) 2.6px,transparent 3px) 0 50%/18px 12px repeat-x}
+.ph .zframe::before,.phh .zframe::before{top:6px}
+.ph .zframe::after,.phh .zframe::after{bottom:6px}
+.ph .zframe img,.phh .zframe img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.55)}
+.ph .zframe b,.phh .zframe b,.ph .zl b,.phh .zl b{font-weight:700;letter-spacing:-.04em;color:var(--org);line-height:1;white-space:nowrap}
+.ph .zframe b,.phh .zframe b{position:relative;z-index:1;font-size:calc(5.2*var(--u))}
+.ph .facts,.phh .facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(24px,4.6svh,40px);padding-top:clamp(18px,3svh,28px);border-top:1px solid var(--line)}
+.ph .facts div,.phh .facts div{padding:2px clamp(14px,2.4vw,40px);text-align:center;font-size:15px;line-height:1.45;font-weight:500;text-wrap:balance}
+.ph .facts div+div,.phh .facts div+div{border-left:1px solid var(--line)}
+.ph .facts b,.phh .facts b{display:block;font-size:clamp(19px,1.65vw,26px);line-height:1.25;font-weight:600;letter-spacing:-.02em;margin-bottom:5px}
+@media(min-width:821px) and (min-aspect-ratio:5/4){.ph .zpin,.phh .zpin{--m:clamp(24px,4.6svh,52px);display:block;padding:calc(72px + var(--m)) 0 var(--m)}
+.ph .zpin>.wrap,.phh .zpin>.wrap{height:100%;display:flex;flex-direction:column;justify-content:space-between}
+.ph .word,.phh .word,.ph .facts,.phh .facts{margin-top:0}
+.ph .word span,.phh .word span{font-size:calc(15.4*var(--u))}
+.ph .zframe,.phh .zframe{height:calc(11.8*var(--u))}
+.ph .facts div:last-child,.phh .facts div:last-child{margin-bottom:0}
+}@media(min-width:821px) and (max-height:699px){.ph .facts,.phh .facts{padding-top:14px}
+.ph .facts b,.phh .facts b{font-size:18px;margin-bottom:2px}
+.ph .facts div,.phh .facts div{font-size:13px;line-height:1.4}
+}.ph .zl,.phh .zl{position:absolute;inset:0;z-index:3;pointer-events:none;visibility:hidden}
+.ph .zl img,.phh .zl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ph .zl i,.phh .zl i{position:absolute;inset:0;background:#121417;opacity:.5}
+.ph .zl b,.phh .zl b{position:absolute;left:50%;top:50%;translate:-50% -50%;will-change:transform}
+.ph .zl p,.phh .zl p{position:absolute;left:0;right:0;top:calc(50% + clamp(60px,9vw,140px));text-align:center;color:#f2f3f5;font-size:clamp(18px,2vw,26px);font-weight:500;opacity:0;padding:0 20px}
+.ph .zoomon .zl,.phh .zoomon .zl{visibility:visible}
+.ph .zoomon .zframe,.phh .zoomon .zframe{visibility:hidden}
+@keyframes ph-rise{from{opacity:0;translate:0 24px}}
+@keyframes ph-grow{from{clip-path:inset(0 50% 0 50%)}}
+.ph .top>*,.phh .top>*,.ph .word span span,.phh .word span span,.ph .facts>*,.phh .facts>*{animation:ph-rise .8s var(--ease) both}
+.ph .top>:nth-child(2),.phh .top>:nth-child(2){animation-delay:.06s}
+.ph .word span span,.phh .word span span{animation-delay:.14s}
+.ph .facts>*,.phh .facts>*{animation-delay:.4s}
+.ph .zframe,.phh .zframe{animation:ph-grow .9s var(--ease) .3s both}
+@media(max-width:820px){.ph .top,.phh .top{grid-template-columns:minmax(0,1fr);gap:22px}
+.ph .ask,.phh .ask{order:2}
+}.ph .facts2,.phh .facts2{display:none}
+@media(max-width:600px){.ph .zpin,.phh .zpin{padding:92px 0 24px;display:block}
+.ph .zpin>.wrap,.phh .zpin>.wrap{height:100%;display:flex;flex-direction:column}
+.ph .top,.phh .top{display:contents}
+.ph .ask,.phh .ask{order:3}
+.ph .ask p,.phh .ask p{display:none}
+.ph .ask .btn,.phh .ask .btn{width:100%;min-height:54px;justify-content:space-between;font-size:16px}
+.ph h1,.phh h1{font-size:7.4vw;order:1}
+.ph .word,.phh .word{order:2;flex:1;min-height:0;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto;gap:16px;margin:26px 0 24px;align-items:stretch}
+.ph .word span,.phh .word span{font-size:33vw;line-height:.72;font-variant-numeric:normal}
+.ph .zframe,.phh .zframe{height:auto;min-width:0;border-radius:8px}
+.ph .zframe b,.phh .zframe b{font-size:17vw}
+.ph .zframe::before,.phh .zframe::before,.ph .zframe::after,.phh .zframe::after{background-size:16px 12px}
+.ph .facts,.phh .facts{display:none}
+.ph .facts2,.phh .facts2{display:block;padding:8px 0}
+.ph .facts2 .wrap>div,.phh .facts2 .wrap>div{display:grid;gap:3px;justify-items:center;text-align:center;text-wrap:balance;padding:22px 12px;font-size:15px;line-height:1.45;font-weight:500;border-bottom:1px solid var(--line)}
+.ph .facts2 .wrap>div:last-child,.phh .facts2 .wrap>div:last-child{border:0}
+.ph .facts2 b,.phh .facts2 b{font-weight:600;font-size:21px;letter-spacing:-.02em}
+}@media(prefers-reduced-motion:reduce){.ph *,.phh *{animation:none!important;transition:none!important}
+.ph .zhero,.phh .zhero{height:100svh}
+}.ph .tape,.phh .tape{background:#fff;padding:clamp(48px,6vw,84px) 0 clamp(40px,5vw,64px);overflow:hidden}
+.ph .run,.phh .run{display:flex;width:max-content;animation:ph-run 36s linear infinite}
+.ph .run:hover,.phh .run:hover{animation-play-state:paused}
+@keyframes ph-run{to{transform:translateX(-50%)}}
+.ph .run ul,.phh .run ul{list-style:none;display:flex;flex:none}
+.ph .run li,.phh .run li{display:flex;align-items:center;white-space:nowrap;font-size:clamp(22px,2.7vw,40px);font-weight:500;letter-spacing:-.025em}
+.ph .run li::after,.phh .run li::after{content:"";width:.3em;height:.3em;border-radius:50%;background:var(--org);margin:0 clamp(22px,2.6vw,44px)}
+.ph .tape p,.phh .tape p{max-width:62ch;margin:clamp(32px,4vw,52px) auto 0;padding:0 20px;text-align:center;font-size:14px;font-weight:500;line-height:1.6;color:#50555e;text-wrap:balance}
+.ph .tape a,.phh .tape a{text-underline-offset:.25em;text-decoration-thickness:1px}
+@media(max-width:600px){.ph .run,.phh .run{animation-duration:28s}
+}@media(prefers-reduced-motion:reduce){.ph .run,.phh .run{width:auto}
+.ph .run ul,.phh .run ul{flex-wrap:wrap;justify-content:center;flex:1}
+.ph .run ul+ul,.phh .run ul+ul{display:none}
+}.ph{background:var(--paper)}.phh{position:sticky}
+.ph h1{margin:0}
+.ph h1{text-wrap:nowrap}
 </style>
 </head>
 <body>
 <ul class="side" id="side" aria-hidden="true"><i id="sidei"></i><li><a href="#top">Inicio</a></li><li><a href="#nosotros">Claves del proceso</a></li><li><a href="#condiciones">Condiciones</a></li><li><a href="#nosotros-eq">Quiénes somos</a></li><li><a href="#simulador">Casos prácticos</a></li><li><a href="#canarias">Perfil del inversor</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul>
 
 <div class="frame">
-<header class="tb"><a class="logo" href="#top" aria-label="Enzo Tribe Capital Investment, inicio"><img src="../mark-ec.png" alt="" width="40" height="29"><span><b>Enzo <em>Tribe</em></b><small>CAPITAL INVESTMENT</small></span></a>
-  <div class="tbr"><nav class="navl" aria-label="Principal"><button class="mbtn" type="button" aria-expanded="false" aria-controls="mpanel">Menú <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="mpanel" id="mpanel"><a href="#top">Inicio</a><a href="#nosotros">Claves del proceso</a><a href="#condiciones">Condiciones y límites</a><a href="#nosotros-eq">Quiénes somos</a><a href="#simulador">Casos prácticos</a><a href="#canarias">Perfil del inversor</a><a href="#faq">Preguntas frecuentes</a><a href="#contacto">Contacto</a><a href="../area-inversores/" class="ai">Área inversores</a></div></nav><a class="pill or tbc" href="#contacto" data-cta="nav">Solicitar consulta</a></div></header>
-<section class="s-hero" id="top" aria-label="Portada">
-  <div class="hero-pin">
-    <div class="spot" id="spot"></div>
-    <h1 class="slogan" id="slogan"><span>Capital</span> <span>para crear.</span> <span class="red">Estrategia para crecer.</span></h1>
-    <div class="clapstage" id="stage" aria-hidden="true"><canvas id="gl"></canvas></div>
-    <div class="hero-foot" id="heroFoot">
-      <p>Incentivos fiscales en producción audiovisual, artes escénicas y espectáculos en vivo.</p>
-      <div class="cta"><a class="pill or" href="#contacto" data-cta="hero">Solicitar consulta</a><a class="pill gh" href="#simulador">Ver casos prácticos</a></div>
-      <p class="seal">Contrato de Financiación · Comunicación ante la AEAT · Sin riesgo de taquilla</p>
+<header class="phh"><div class="wrap pbar">
+  <a class="plogo" href="#top" aria-label="Enzo Tribe Capital Investment, inicio"><img src="mark.png" alt="" width="42" height="30"><span><b>Enzo</b> Tribe<small>CAPITAL INVESTMENT</small></span></a>
+  <nav class="pnav" id="nav" aria-label="Principal"><button class="pmbtn" id="mb" type="button" aria-expanded="false" aria-controls="ppanel">Menú <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+    <div class="ppanel" id="ppanel"><a href="#top">Inicio</a><a href="#nosotros">Claves del proceso</a><a href="#condiciones">Condiciones y límites</a><a href="#nosotros-eq">Quiénes somos</a><a href="#simulador">Casos prácticos</a><a href="#canarias">Perfil del inversor</a><a href="#faq">Preguntas frecuentes</a><a href="#contacto">Contacto</a></div></nav>
+  <a class="btn" href="#contacto">Solicitar consulta</a>
+</div></header>
+<main>
+<div class="ph">
+<section class="zhero" id="top" aria-labelledby="h1">
+  <div class="zpin" id="zpin">
+    <div class="zl" id="zl" aria-hidden="true"><picture><source media="(max-aspect-ratio:4/5)" srcset="butacas-movil.webp"><img src="butacas-3024.webp" srcset="butacas-1600.webp 1600w, butacas-3024.webp 3024w" sizes="100vw" alt=""></picture><i></i><b id="zb">20 %</b><p id="zp">Rentabilidad fiscal</p></div>
+    <div class="wrap">
+      <div class="top" id="htop">
+        <div class="ask" id="ask"><p>Reserva una videollamada de 30 minutos o déjanos tus datos y te llamamos</p><a class="btn" href="#contacto">Solicitar consulta <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
+        <h1 id="h1"><span>Capital para crear</span> <span class="o">Estrategia para crecer</span> <span>Incentivos fiscales</span></h1>
+      </div>
+      <div class="word" aria-hidden="true"><span id="wl"><span>CINE</span></span><div class="zframe" id="frame"><img src="butacas-1600.webp" alt=""><b id="fb">20 %</b></div><span id="wr"><span>39.7</span></span></div>
+      <div class="facts" id="facts">
+        <div><b>Art. 39.7 LIS</b>Contrato de Financiación y comunicación a la Agencia Tributaria</div>
+        <div><b>15 ejercicios</b>para aplicar el resto si supera el límite de tu cuota</div>
+        <div><b>31 de diciembre</b>fecha límite para deducir en 2027</div>
+      </div>
     </div>
-    <div class="cue" id="cue">Desliza<i></i></div>
   </div>
 </section>
 
-<main>
-<section class="trust" aria-label="Garantías de la operación">
-  <ul><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Contrato de Financiación</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Comunicado ante la AEAT</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Audiovisual, artes escénicas y espectáculos en vivo</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Sin riesgo de taquilla</li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8.5 6.5 12 13 4"/></svg>Primera consulta sin compromiso</li></ul>
-  <p class="tnote">«Sin riesgo de taquilla»: tu deducción no depende de la recaudación de la obra, sino de que la producción cumpla los requisitos legales. <a href="../aviso-legal/#deduccion">Ver condiciones</a></p>
+<section class="facts2" aria-label="Datos clave"><div class="wrap">
+  <div><b>Art. 39.7 LIS</b><span>Contrato de Financiación y comunicación a la Agencia Tributaria</span></div>
+  <div><b>15 ejercicios</b><span>para aplicar el resto si supera el límite de tu cuota</span></div>
+  <div><b>31 de diciembre</b><span>fecha límite para deducir en 2027</span></div>
+</div></section>
+
+<section class="tape" aria-label="Garantías de la operación">
+  <div class="run" id="run"><ul><li>Contrato de Financiación</li><li>Comunicado ante la AEAT</li><li>Audiovisual, artes escénicas y espectáculos en vivo</li><li>Sin riesgo de taquilla</li><li>Primera consulta sin compromiso</li></ul></div>
+  <p>Tu deducción no depende de la recaudación de la obra, sino de que la producción cumpla los requisitos legales. <a href="../aviso-legal/#deduccion">Ver condiciones</a></p>
 </section>
+</div>
+
 <section class="how" id="nosotros" aria-labelledby="ns">
   <div class="how-h rv">
     <div><h2 id="ns">Claves del proceso</h2></div>
@@ -676,7 +794,6 @@ details[open] summary::after{background-color:var(--or)}
       <p class="t">Financiar una producción da acceso a un incentivo fiscal regulado por ley; no es una inversión con rentabilidad fija. Antes de firmar te explicamos estos puntos:</p>
       <ul>
         <li><b>Base legal:</b> artículos 36.1 (cine y series), 36.3 (artes escénicas y musicales) y 39.7 de la Ley 27/2014, del Impuesto sobre Sociedades.</li>
-        <li><b>Límite del financiador:</b> la deducción que aplicas no puede superar 1,20 veces el importe que aportas. Se puede pactar un porcentaje inferior.</li>
         <li><b>Límite en tu cuota:</b> junto con otras deducciones, tiene un tope sobre la cuota íntegra del impuesto (con carácter general el 25&nbsp;%, o el 50&nbsp;% en determinados casos).</li>
         <li><b>Requisitos de la producción:</b> la deducción depende de que el productor cumpla los requisitos legales (nacionalidad de la obra, gastos en España, límites de ayudas). Por eso trabajamos sobre proyectos auditados.</li>
         <li><b>Formalización:</b> Contrato de Financiación entre las partes y comunicación a la Agencia Tributaria en los plazos previstos.</li>
@@ -706,7 +823,7 @@ details[open] summary::after{background-color:var(--or)}
     <div class="chipm"><i></i><i></i><i></i><i></i></div>
     <div class="cnum">20<sup>%</sup></div>
     <div class="cline">Incentivo fiscal · Rentabilidad bruta</div>
-    <div class="cbot"><span><small>Titular</small>Tu empresa</span><span><small>Ejercicio</small><b id="cyear">2026</b></span><svg viewBox="0 0 40 24"><circle cx="13" cy="12" r="10" fill="#cfcfcf"/><circle cx="27" cy="12" r="10" fill="#7a7a7a" fill-opacity=".85"/></svg></div>
+    <div class="cbot"><span><small>Titular</small>Tu empresa</span><span><small>Ejercicio</small><b id="cyear">2027</b></span><svg viewBox="0 0 40 24"><circle cx="13" cy="12" r="10" fill="#cfcfcf"/><circle cx="27" cy="12" r="10" fill="#7a7a7a" fill-opacity=".85"/></svg></div>
   </div></div>
     </div>
     <div class="sim rv" aria-live="polite">
@@ -716,7 +833,7 @@ details[open] summary::after{background-color:var(--or)}
       <div class="out">
         <div class="k"><span><small id="cs-kl"></small><b id="cs-k"></b></span><small id="cs-kn"></small></div>
         <label class="ain"><small>Aportación <em>(edítala)</em></small><span><input id="cs-a" type="text" inputmode="numeric" autocomplete="off" aria-label="Importe de la aportación en euros"> €</span></label>
-        <div><small>Deducción (120&nbsp;%)</small><b id="cs-b"></b></div>
+        <div><small>Deducción</small><b id="cs-b"></b></div>
       </div>
       <div class="cbars" id="cs-bars"></div>
       <button class="pill k" type="button" id="want" style="width:100%;min-height:48px;margin:18px 0 12px">Quiero mi caso <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
@@ -746,7 +863,7 @@ details[open] summary::after{background-color:var(--or)}
     <h2 id="co">Solicita tu <span>consulta</span></h2>
     <p class="t">Reserva una videollamada de 30 minutos o déjanos tus datos y te llamamos. Sin compromiso. En la consulta te explicamos:</p>
     <ul class="get"><li>Cuánto puedes aportar este año sin superar los límites de tu cuota</li><li>Tu ahorro neto estimado, con tus números</li><li>Los plazos para operar antes del cierre</li></ul>
-    <div class="cnt"><span class="dot"></span><span>Quedan <b id="cnt2">28</b> <span id="cntW2">días</span> para operar en <span class="yleft">2026</span></span></div>
+    <div class="cnt"><span class="dot"></span><span>Quedan <b id="cnt2">28</b> <span id="cntW2">días</span> para operar en <span class="yleft">2027</span></span></div>
     <div class="direct">
       <a href="tel:+34659526495"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 3h4l2 5-2.5 1.5a11 11 0 0 0 6 6L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2"/></svg></i>+34 659 526 495</a>
       <a href="https://wa.me/34659526495"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.6z"/></svg></i>WhatsApp</a>
@@ -763,7 +880,7 @@ details[open] summary::after{background-color:var(--or)}
     <label>Perfil<select id="f-p"><option>Sociedad (IS)</option><option>Autónomo / profesional (IRPF)</option><option>Family office / grupo</option><option>Asesor fiscal</option></select></label>
     <label>¿Cómo prefieres que te contactemos?<select id="f-v"><option>Llamada</option><option>WhatsApp</option><option>Email</option></select></label>
     <label>Importe aproximado<select id="f-i"><option>Menos de 50.000 €</option><option>50.000 – 150.000 €</option><option>150.000 – 500.000 €</option><option>Más de 500.000 €</option></select></label>
-    <label class="full">Mensaje <span style="color:#666">(opcional)</span><textarea id="f-m" placeholder="Ejemplo: cerramos el año con unos 600.000 € de beneficio"></textarea></label>
+    <label class="full">Mensaje <span style="color:#666">(opcional)</span><textarea id="f-m" placeholder="Ejemplo: cerramos el año con unos 50.000 € de beneficio"></textarea></label>
     <label class="full chk"><input type="checkbox" id="f-c" aria-describedby="e-c"><span>Acepto que Enzo Tribe S.L. use estos datos para responder a mi consulta, conforme al RGPD<small class="err" id="e-c" style="display:block"></small></span></label>
     <button class="pill w full" type="submit">Solicitar consulta</button>
     <p class="priv">Sin compromiso. Solo usamos tus datos para responderte.</p>
@@ -806,57 +923,9 @@ document.addEventListener('click',e=>{if(!nv.contains(e.target))set(false)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&nv.classList.contains('open')){set(false);bt.focus()}});}}
 
 
-/* v3: claqueta 3D y portada con scroll */
-{const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),lerp=(a,b,t)=>a+(b-a)*t;
-function Spring(x,r=.35,d=1){this.x=x;this.v=0;this.t=x;this.w=2*Math.PI/r;this.z=d}
-Spring.prototype.step=function(dt){const a=-2*this.z*this.w*this.v-this.w*this.w*(this.x-this.t);this.v+=a*dt;this.x+=this.v*dt};
-const stage=$('stage'),gl=$('gl'),hero=document.querySelector('.s-hero'),tb=document.querySelector('.tb');let clap=null;
-if(window.THREE&&!RM){try{
-  const R=new THREE.WebGLRenderer({canvas:gl,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
-  const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,.1,100);cam.position.set(0,0,13);
-  scene.add(new THREE.AmbientLight(0xffffff,.35));
-  const key=new THREE.DirectionalLight(0xffffff,1.1);key.position.set(-4,6,8);scene.add(key);
-  const rim=new THREE.PointLight(0xff5a1f,1.3,30);rim.position.set(6,-2,-3);scene.add(rim);
-  const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new THREE.CanvasTexture(c);t.anisotropy=4;return t};
-  const stripes=tex(1024,128,(g,w,h)=>{g.fillStyle='#d9dce1';g.fillRect(0,0,w,h);g.fillStyle='#121417';for(let x=-h;x<w+h;x+=128){g.beginPath();g.moveTo(x,h);g.lineTo(x+64,h);g.lineTo(x+64+h,0);g.lineTo(x+h,0);g.fill()}});
-  const slate=tex(1024,720,(g,w,h)=>{g.fillStyle='#121417';g.fillRect(0,0,w,h);g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=4;
-    const L=(x1,y1,x2,y2)=>{g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);g.stroke()};
-    L(40,250,w-40,250);L(40,470,w-40,470);L(w/2,250,w/2,470);L(40,600,w-40,600);
-    g.fillStyle='#f5f5f7';g.font='800 120px Montserrat, sans-serif';g.fillText('ENZO TRIBE',48,180);
-    g.font='600 34px Montserrat, sans-serif';g.fillStyle='#9a9fa8';g.fillText('Escena',60,300);g.fillText('Rentabilidad fiscal',w/2+20,300);g.fillText('Ejercicio 2026 · Art. 39.7 LIS',60,650);
-    g.fillStyle='#f5f5f7';g.font='800 110px Montserrat, sans-serif';g.fillText('2026',60,420);g.fillStyle='#ff5a1f';g.fillText('20 %',w/2+20,420);
-    g.fillStyle='#9a9fa8';g.font='600 30px Montserrat, sans-serif';g.fillText('Capital Investment',60,560)});
-  const dark=new THREE.MeshStandardMaterial({color:0x1d2025,roughness:.32,metalness:.55});
-  const group=new THREE.Group();scene.add(group);
-  const board=new THREE.Mesh(new THREE.BoxGeometry(4.4,3.1,.16),[dark,dark,dark,dark,new THREE.MeshStandardMaterial({map:slate,roughness:.6}),dark]);group.add(board);
-  const stripeMat=new THREE.MeshStandardMaterial({map:stripes,roughness:.5});
-  const bar=new THREE.Mesh(new THREE.BoxGeometry(4.4,.55,.18),[dark,dark,dark,dark,stripeMat,dark]);bar.position.y=1.85;group.add(bar);
-  const hinge=new THREE.Group();hinge.position.set(-2.2,2.15,0);group.add(hinge);
-  const stick=new THREE.Mesh(new THREE.BoxGeometry(4.4,.55,.18),[dark,dark,dark,dark,stripeMat,dark]);stick.position.set(2.2,.28,0);hinge.add(stick);
-  const pin=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,.4,24),new THREE.MeshStandardMaterial({color:0xd9dce1,metalness:.9,roughness:.25}));pin.rotation.x=Math.PI/2;pin.position.set(-2.05,2.15,0);group.add(pin);
-  const fit=()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w/h<1?14.5:10.5;cam.updateProjectionMatrix()};
-  new ResizeObserver(fit).observe(stage);fit();
-  const ry=new Spring(-.5,.5,1),rx=new Spring(.12,.5,1),open=new Spring(.55,.25,.8);let drag=null;
-  stage.addEventListener('pointerdown',e=>{stage.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,ry:ry.x,rx:rx.x}});
-  stage.addEventListener('pointermove',e=>{if(!drag)return;ry.x=ry.t=drag.ry+(e.clientX-drag.x)/180;rx.x=rx.t=cl(drag.rx+(e.clientY-drag.y)/300,-.6,.6);ry.v=rx.v=0});
-  const up=()=>{drag=null};stage.addEventListener('pointerup',up);stage.addEventListener('pointercancel',up);
-  clap={R,scene,cam,group,hinge,ry,rx,open,get dragging(){return!!drag}};
-}catch(err){clap=null}}
-const hp=new Spring(0,.45,1);let last=performance.now();
-function hframe(){const now=performance.now(),dt=Math.min((now-last)/1000,1/30);last=now;
-  const r=hero.getBoundingClientRect();hp.t=cl(-r.top/(r.height-innerHeight));hp.step(dt);const p=RM?1:hp.x;
-  tb.classList.toggle('solid',r.bottom<70);
-  const sl=$('slogan').children;sl[0].classList.add('on');sl[1].classList.toggle('on',p>.15||RM);sl[2].classList.toggle('on',p>.38||RM);
-  if(!RM){$('heroFoot').style.opacity=1-seg(p,.72,.96);$('heroFoot').style.transform=`translateY(${seg(p,.72,1)*-40}px)`;$('slogan').style.opacity=1-seg(p,.8,1);$('spot').style.opacity=1-seg(p,.6,1);$('cue').style.opacity=1-seg(p,0,.12)}
-  if(clap&&r.bottom>0){if(!clap.dragging){clap.ry.t=lerp(-.5,.35,seg(p,0,.6))+Math.sin(now*.0006)*.06;clap.rx.t=.12+Math.sin(now*.0008)*.03}
-    clap.open.t=p<.4?lerp(.55,.7,seg(p,0,.4)):0;[clap.ry,clap.rx,clap.open].forEach(sp=>sp.step(dt));
-    clap.group.rotation.set(clap.rx.x,clap.ry.x,0);clap.hinge.rotation.z=clap.open.x;
-    const sc=lerp(1,.75,seg(p,.6,1));clap.group.scale.set(sc,sc,sc);clap.group.position.y=lerp(-.85,.2,seg(p,.6,1));clap.R.render(clap.scene,clap.cam)}
-  requestAnimationFrame(hframe)}
-requestAnimationFrame(hframe);}
 
 /* countdown */
-const now=new Date(),end=new Date(now.getFullYear(),11,31);
+const now0=new Date(),FY=Math.max(2027,now0.getFullYear()),now=now0.getFullYear()<FY?new Date(FY,0,1):now0,end=new Date(FY,11,31);
 const days=Math.max(0,Math.ceil((end-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5));
 ['cnt','cnt2'].forEach(i=>{const e=$(i);if(e)e.textContent=days});['cntW','cntW2'].forEach(i=>{const e=$(i);if(e)e.textContent=days===1?'día':'días'});if($('cntY'))$('cntY').textContent=now.getFullYear();document.querySelectorAll('.dleft').forEach(e=>e.textContent=days);document.querySelectorAll('.yleft').forEach(e=>e.textContent=now.getFullYear());$('cyear').textContent=now.getFullYear();
 
@@ -866,7 +935,7 @@ const faq=[['¿Me convierto en coproductor o adquiero derechos?','No. El Contrat
 ['¿Cuál es la rentabilidad?','Una rentabilidad fiscal del 20 %, en forma de reducción en tu impuesto. Es aplicable en el año de la inversión y, en caso de exceder tu cuota, puedes aplicártela en los 15 ejercicios siguientes.'],
 ['¿Plazo para aplicarme la deducción?','La deducción se aplica en el ejercicio en que haces la aportación. Si supera el límite de tu cuota, puedes aplicar el resto en los 15 ejercicios siguientes.'],
 ['¿Quién puede invertir?','Sociedades en Impuesto sobre Sociedades y personas físicas con actividad económica en IRPF.'],
-['¿Hasta cuándo puedo invertir para deducir este año?','El contrato, la aportación y la comunicación a la AEAT deben estar hechos antes del 31 de diciembre del ejercicio en el que quieres aplicar la deducción.'],
+['¿Hasta cuándo puedo invertir para deducir este año?','El contrato, la aportación y la comunicación a la AEAT deben estar formalizados antes del 31 de diciembre del ejercicio en el que quieres aplicar la deducción.'],
 ['¿Hay una inversión mínima?','No. Ajustamos la aportación a tu cuota y a los límites de deducción de cada ejercicio.'],
 ['¿Qué tipo de producciones se financian?','Producciones audiovisuales (cine, series, cortometrajes y otros formatos), artes escénicas y espectáculos en vivo.']];
 $('faqL').innerHTML=faq.map(f=>`<details><summary>${f[0]}</summary><p>${f[1]}</p></details>`).join('');
@@ -879,7 +948,7 @@ document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(el.p
 const ids=['top','nosotros','condiciones','nosotros-eq','simulador','canarias','faq','contacto'];const links=[...document.querySelectorAll('.side a')];
 function side(){const y=innerHeight*.45;let k=0;ids.forEach((id,i)=>{if($(id).getBoundingClientRect().top<y)k=i});
   links.forEach((a,i)=>a.classList.toggle('on',i===k));const a=links[k],ul=$('side');$('sidei').style.top=(a.offsetTop)+'px';$('sidei').style.height=a.offsetHeight+'px';
-  const ur=ul.getBoundingClientRect();ul.classList.toggle('on',document.querySelector('.trust').getBoundingClientRect().bottom<ur.top-16&&$('contacto').getBoundingClientRect().top>ur.bottom+16)}
+  const ur=ul.getBoundingClientRect();ul.classList.toggle('on',document.querySelector('.tape').getBoundingClientRect().bottom<ur.top-16&&$('contacto').getBoundingClientRect().top>ur.bottom+16)}
 
 function fan(){}
 /* certificate card tilts with the scroll */
@@ -985,6 +1054,57 @@ $('form').addEventListener('submit',e=>{
   try{location.href='mailto:enzotribesl@gmail.com?subject='+encodeURIComponent('Consulta incentivos fiscales')+'&body='+encodeURIComponent(body)}catch(err){}
 });
 }
+</script>
+<script>
+
+{
+const $=id=>document.getElementById(id),RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+{const c=$('run').firstElementChild.cloneNode(true);c.setAttribute('aria-hidden','true');$('run').append(c)}
+const set=o=>{$('nav').classList.toggle('open',o);$('mb').setAttribute('aria-expanded',o)};
+$('mb').addEventListener('click',()=>set(!$('nav').classList.contains('open')));
+document.addEventListener('click',e=>{if(!$('nav').contains(e.target)||e.target.closest('.mpanel a'))set(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){set(false);$('mb').focus()}});
+
+const cl=v=>Math.min(1,Math.max(0,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>1-Math.pow(1-t,3),ezio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+/* un único cuerpo de letra: el que hace que la línea más larga llene la columna */
+const ctx=document.createElement('canvas').getContext('2d');
+const ink=(t,w,ls)=>{ctx.font=w+' 100px Montserrat';const m=ctx.measureText(t);return{w:m.actualBoundingBoxRight+m.actualBoundingBoxLeft+ls*(t.length-1),l:m.actualBoundingBoxLeft}};
+function fit(){
+  const T=$('htop'),phone=innerWidth<=600;
+  if(innerWidth>820)T.style.setProperty('--c',$('frame').offsetLeft-$('ask').offsetLeft+'px');
+  const W=$('h1').clientWidth,k=ink('Estrategia para crecer',600,-3.5);
+  $('h1').style.fontSize=(100*(W-1)/k.w).toFixed(2)+'px';for(const l of $('h1').children)l.style.marginLeft=(ink(l.textContent,600,0).l/100).toFixed(4)+'em';
+  for(const [id,t] of [['wl','CINE'],['wr','39.7']]){const e=$(id).firstElementChild,m=ink('CINE',700,-4);
+    e.style.fontSize=phone?(100*W/m.w).toFixed(2)+'px':'';e.style.marginLeft=phone?(ink(t,700,-4).l/100).toFixed(4)+'em':''}
+}
+const zoom=$('top'),zpin=$('zpin'),zl=$('zl'),frame=$('frame');
+/* el fotograma entre CINE y 39.7 se abre hasta llenar la pantalla */
+function scene(p){
+  const pr=zpin.getBoundingClientRect(),fr=frame.getBoundingClientRect(),e=ezio(seg(p,.02,.72)),W=pr.width,H=pr.height;
+  const t=(fr.top-pr.top)*(1-e),l=(fr.left-pr.left)*(1-e),r=(pr.right-fr.right)*(1-e),b=(pr.bottom-fr.bottom)*(1-e);
+  zl.style.clipPath=`inset(${t}px ${r}px ${b}px ${l}px round ${6*(1-e)}px)`;
+  zoom.classList.toggle('zoomon',p>.005);
+  const base=parseFloat(getComputedStyle($('fb')).fontSize),big=innerWidth<=600?.34*innerWidth/base-1:1.6;
+  $('zb').style.fontSize=base*(1+big)+'px';
+  $('zb').style.transform=`translate(${(l+W-r)/2-W/2}px,${(t+H-b)/2-H/2-e*30}px) scale(${(1+big*e)/(1+big)})`;
+  zl.querySelector('i').style.opacity=.5-.2*e;
+  const c=seg(p,.72,.92);$('zp').style.opacity=c;$('zp').style.translate=`0 ${(1-c)*16}px`;
+  const o=ez(seg(p,.02,.6)),w=1-seg(p,.2,.55),f=1-seg(p,0,.3);
+  $('wl').style.transform=`translateX(${-o*55}vw)`;$('wr').style.transform=`translateX(${o*55}vw)`;
+  $('wl').style.opacity=$('wr').style.opacity=w;
+  const dn=innerWidth<=600?60:-60;
+  [['h1',-60],['ask',dn],['facts',60]].forEach(([i,d])=>{const q=$(i).style;q.transform=`translateY(${o*d}px)`;q.opacity=f;q.visibility=f?'visible':'hidden'});
+}
+/* un gesto de scroll la abre entera; al volver arriba se cierra */
+const OPEN=1500,CLOSE=800;let want=0,cur=0,last=0,run=false;
+function step(now){const dt=Math.min(now-last,40);last=now;cur=want>cur?Math.min(want,cur+dt/OPEN):Math.max(want,cur-dt/CLOSE);scene(cur);if(cur!==want)requestAnimationFrame(step);else run=false}
+function kick(){if(RM)return;const y=-zoom.getBoundingClientRect().top;if(y>8)want=1;else if(y<=2)want=0;if(!run&&cur!==want){run=true;last=performance.now();requestAnimationFrame(step)}}
+if(!RM&&-zoom.getBoundingClientRect().top>8)cur=want=1;
+addEventListener('scroll',kick,{passive:true});
+const ro=new ResizeObserver(()=>{fit();scene(cur)});[zpin,frame,$('wl')].forEach(x=>ro.observe(x));
+document.fonts.ready.then(()=>{fit();scene(cur)});fit();scene(cur);kick();
+}
+
 </script>
 </body>
 </html>
