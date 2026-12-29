@@ -31,7 +31,7 @@
 </script>
 <meta name="theme-color" content="#0b0b0b">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* Opción 4 · Monocromo fintech
    VOICE: banca privada moderna: limpia, táctil, segura
@@ -338,6 +338,7 @@ input[type=range]{width:100%;height:26px;accent-color:var(--k)}
 .aud{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .aud li{background:#fff;border-radius:16px;padding:16px;font-size:13px;color:var(--g4)}
 .aud li b{display:block;color:var(--k);font-weight:500;font-size:15px;margin-bottom:4px}
+.aud li{background:#f6f6f4}.aud li b{color:#e04a12}
 @media(max-width:560px){.aud{grid-template-columns:1fr}}
 .reg{background:var(--k);color:#fff;border-radius:22px;padding:28px;justify-self:end;width:100%;max-width:420px}
 .reg .seg{background:#1f1f1f}
@@ -480,7 +481,7 @@ footer p{margin-top:14px;max-width:110ch}
 .sc:nth-child(odd) .sc-of,.sc:nth-child(odd) .sc-b small{color:#ababab}
 .logo{width:auto;height:auto;border-radius:0;background:none;display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--k)}
 .logo img{width:46px;filter:none}
-.logo span{border-left:1px solid var(--k);padding-left:12px;line-height:1.05;white-space:nowrap;font-family:Montserrat,Sora,sans-serif}
+.logo span{border-left:1px solid var(--k);padding-left:12px;line-height:1.05;white-space:nowrap;font-family:Sora,sans-serif}
 .logo b{font-weight:700;font-size:17px;letter-spacing:-.01em}.logo b em{font-style:normal;font-weight:400}
 .logo small{display:block;font-size:7.5px;letter-spacing:.42em;color:#555;margin-top:4px}
 .navr>span{display:none}
@@ -521,7 +522,7 @@ footer a{color:inherit}
 @media(max-width:900px){
   .mbrand{position:relative;z-index:1;display:flex;align-items:center;gap:14px;text-decoration:none;color:#fff}
   .mbrand img{width:64px;filter:invert(1)}
-  .mbrand span{border-left:1px solid rgba(255,255,255,.6);padding-left:14px;line-height:1.05;font-family:Montserrat,Sora,sans-serif}
+  .mbrand span{border-left:1px solid rgba(255,255,255,.6);padding-left:14px;line-height:1.05;font-family:Sora,sans-serif}
   .mbrand b{font-weight:700;font-size:22px;letter-spacing:-.01em}.mbrand b em{font-style:normal;font-weight:400}
   .mbrand small{display:block;font-size:9px;letter-spacing:.42em;color:#bdbdbd;margin-top:5px}
   .hr .logo{visibility:hidden}
@@ -613,11 +614,11 @@ details[open] summary::after{background-color:var(--or)}
 /* portada nueva (limitada a .ph/.phh) */
 .ph,.phh{--ink:#121417;--mist:#d9dce1;--paper:#eceef1;--line:rgba(18,20,23,.14);--org:#ff5a1f;--org2:#e04a12;--ease:cubic-bezier(.23,1,.32,1);--u:min(1vw,1.82svh,22px)}
 .ph *,.phh *{box-sizing:border-box;min-width:0}
-.ph,.phh{margin:0;background:var(--paper);color:var(--ink);color-scheme:light;font:16px/1.55 Montserrat,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.ph,.phh{margin:0;background:var(--paper);color:var(--ink);color-scheme:light;font:16px/1.55 Sora,system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased;overflow-x:clip}
 .ph h1,.phh h1,.ph p,.phh p,.ph ul,.phh ul{margin:0;padding:0}
 .ph a,.phh a{color:inherit}
 .ph .wrap,.phh .wrap{max-width:calc(100*var(--u));margin:0 auto;padding:0 clamp(20px,4vw,72px);width:100%}
-.ph .btn,.phh .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 15px Montserrat,sans-serif;text-decoration:none;cursor:pointer;background:var(--org);color:var(--ink);transition:background-color .15s ease,transform .16s var(--ease)}
+.ph .btn,.phh .btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border-radius:999px;border:0;font:600 15px Sora,sans-serif;text-decoration:none;cursor:pointer;background:var(--org);color:var(--ink);transition:background-color .15s ease,transform .16s var(--ease)}
 .ph .btn:active,.phh .btn:active{transform:scale(.97)}
 .ph .btn svg,.phh .btn svg{width:16px;height:16px;transition:translate .2s var(--ease)}
 @media(hover:hover) and (pointer:fine){.ph .btn:hover,.phh .btn:hover{background:var(--org2)}
@@ -632,7 +633,7 @@ details[open] summary::after{background-color:var(--or)}
 .ph .plogo span,.phh .plogo span{border-left:1px solid currentColor;padding-left:12px;font-size:17px;white-space:nowrap}
 .ph .plogo small,.phh .plogo small{display:block;font-size:7.5px;letter-spacing:.42em;margin-top:4px}
 .ph .pnav,.phh .pnav{position:relative}
-.ph .pmbtn,.phh .pmbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px rgba(18,20,23,.32);color:inherit;font:500 14px Montserrat,sans-serif;cursor:pointer;transition:background-color .2s}
+.ph .pmbtn,.phh .pmbtn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:0;border-radius:999px;background:transparent;box-shadow:inset 0 0 0 1px rgba(18,20,23,.32);color:inherit;font:500 14px Sora,sans-serif;cursor:pointer;transition:background-color .2s}
 .ph .pmbtn:hover,.phh .pmbtn:hover,.ph .pmbtn[aria-expanded=true],.phh .pmbtn[aria-expanded=true]{background:rgba(18,20,23,.07)}
 .ph .pmbtn svg,.phh .pmbtn svg{width:14px;height:14px;transition:transform .25s var(--ease)}
 .ph .pmbtn[aria-expanded=true] svg,.phh .pmbtn[aria-expanded=true] svg{transform:rotate(180deg)}
@@ -850,7 +851,7 @@ details[open] summary::after{background-color:var(--or)}
     <ul class="aud"><li><b>Sociedades</b>Reduce la cuota del Impuesto sobre Sociedades del ejercicio.</li><li><b>Autónomos y profesionales</b>La deducción se aplica en tu IRPF.</li><li><b>Family offices</b>Planificación fiscal recurrente ligada a la cultura.</li><li><b>Asesores fiscales</b>Una herramienta más para el cierre de tus clientes.</li></ul>
   </div>
   <div class="reg rv" aria-live="polite">
-    <div class="seg s3" role="group" aria-label="Tipo de obra"><button type="button" data-fd="0" aria-pressed="true">Audiovisual</button><button type="button" data-fd="1" aria-pressed="false">Artes escénicas</button><button type="button" data-fd="2" aria-pressed="false">Espectáculos en vivo</button></div>
+    <div class="seg s3" role="group" aria-label="Tipo de obra"><button type="button" data-fd="0" aria-pressed="true">Audiovisual</button><button type="button" data-fd="1" aria-pressed="false">Artes escénicas</button><button type="button" data-fd="2" aria-pressed="false">Espectáculos<br>en vivo</button></div>
     <div class="pc"><div><b>20 %</b><small>Rentabilidad bruta</small></div><div><b id="p2">36.1</b><small>Artículo de la LIS</small></div></div>
     <p id="pnote"></p>
     <div class="bar"><i id="pbar"></i></div>
@@ -1069,12 +1070,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.
 const cl=v=>Math.min(1,Math.max(0,v)),seg=(p,a,b)=>cl((p-a)/(b-a)),ez=t=>1-Math.pow(1-t,3),ezio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 /* un único cuerpo de letra: el que hace que la línea más larga llene la columna */
 const ctx=document.createElement('canvas').getContext('2d');
-const ink=(t,w,ls)=>{ctx.font=w+' 100px Montserrat';const m=ctx.measureText(t);return{w:m.actualBoundingBoxRight+m.actualBoundingBoxLeft+ls*(t.length-1),l:m.actualBoundingBoxLeft}};
+const ink=(t,w,ls)=>{ctx.font=w+' 100px Sora';const m=ctx.measureText(t);return{w:m.actualBoundingBoxRight+m.actualBoundingBoxLeft+ls*(t.length-1),l:m.actualBoundingBoxLeft}};
 function fit(){
   const T=$('htop'),phone=innerWidth<=600;
   if(innerWidth>820)T.style.setProperty('--c',$('frame').offsetLeft-$('ask').offsetLeft+'px');
   const W=$('h1').clientWidth,k=ink('Estrategia para crecer',600,-3.5);
-  $('h1').style.fontSize=(100*(W-1)/k.w).toFixed(2)+'px';for(const l of $('h1').children)l.style.marginLeft=(ink(l.textContent,600,0).l/100).toFixed(4)+'em';
+  $('h1').style.fontSize=(100*(W-1)/k.w).toFixed(2)+'px';{const o=$('h1').querySelector('.o'),r=document.createRange();r.selectNodeContents(o);const rw=r.getBoundingClientRect().width;if(rw>0){const fs=parseFloat($('h1').style.fontSize)*(W-1)/rw;$('h1').style.fontSize=fs.toFixed(2)+'px'}}for(const l of $('h1').children)l.style.marginLeft=(ink(l.textContent,600,0).l/100).toFixed(4)+'em';
   for(const [id,t] of [['wl','CINE'],['wr','39.7']]){const e=$(id).firstElementChild,m=ink('CINE',700,-4);
     e.style.fontSize=phone?(100*W/m.w).toFixed(2)+'px':'';e.style.marginLeft=phone?(ink(t,700,-4).l/100).toFixed(4)+'em':''}
 }
