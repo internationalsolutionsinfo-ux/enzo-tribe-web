@@ -755,6 +755,12 @@ details[open] summary::after{background-color:var(--or)}
 .aud li:hover{transform:translateY(-2px)}
 }
 @media(prefers-reduced-motion:reduce){.pill:hover,.ph .btn:hover,.phh .btn:hover,#want:hover,.pmbtn:hover,.aud li:hover{transform:none}}
+
+/* interruptores con indicador elástico */
+.seg.el{position:relative;isolation:isolate}
+.seg.el button{position:relative;z-index:1;background:none!important}
+.seg .sk{position:absolute;top:4px;bottom:4px;left:0;right:0;border-radius:999px;z-index:0;pointer-events:none}
+@media(prefers-reduced-motion:reduce){.seg .sk{transition:none!important}}
 </style>
 </head>
 <body>
@@ -983,6 +989,16 @@ let tw=0,tT;const go=()=>{if(innerWidth===tw)return;tw=innerWidth;tune()};
 (document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{go();setTimeout(()=>{tw=0;go()},800)});
 addEventListener('resize',()=>{clearTimeout(tT);tT=setTimeout(go,200)});
 document.addEventListener('click',e=>{if(e.target.closest('#faqL,[data-fd],.seg,.ctseg'))setTimeout(()=>{tw=0;go()},350)});}
+/* interruptores: el indicador se estira hacia el nuevo botón y rebota al llegar */
+document.querySelectorAll('.seg').forEach(g=>{const bs=[...g.querySelectorAll('button')],on=()=>bs.find(b=>b.getAttribute('aria-pressed')==='true');
+  const k0=on();if(!k0)return;const col=getComputedStyle(k0).backgroundColor;const sk=document.createElement('i');sk.className='sk';sk.style.background=col;g.prepend(sk);g.classList.add('el');
+  let cur=null;const FAST='.24s cubic-bezier(.23,1,.32,1)',EL='.6s cubic-bezier(.34,1.4,.5,1)';
+  function place(anim){const b=on();if(!b)return;const W=g.clientWidth,l=b.offsetLeft,r=W-(b.offsetLeft+b.offsetWidth);
+    if(anim&&cur&&!RM){const right=l>cur.l;sk.style.transition=right?`right ${FAST},left ${EL} .1s`:`left ${FAST},right ${EL} .1s`}else sk.style.transition='none';
+    sk.style.left=l+'px';sk.style.right=r+'px';cur={l,r}}
+  place(false);new MutationObserver(()=>place(true)).observe(g,{subtree:true,attributes:true,attributeFilter:['aria-pressed']});
+  new ResizeObserver(()=>place(false)).observe(g);if(document.fonts)document.fonts.ready.then(()=>place(false))});
+
 /* countdown */
 const now0=new Date(),FY=Math.max(2027,now0.getFullYear()),now=now0.getFullYear()<FY?new Date(FY,0,1):now0,end=new Date(FY,11,31);
 const days=Math.max(0,Math.ceil((end-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5));
