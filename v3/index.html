@@ -742,6 +742,19 @@ details[open] summary::after{background-color:var(--or)}
 .aslide-l{display:flex;justify-content:space-between;font-size:12px;color:var(--g4);margin-top:2px}
 .ph #wr>span{white-space:nowrap}
 .ph .word .art{display:inline-block;vertical-align:top;font-size:.2em;font-weight:600;letter-spacing:-.01em;line-height:1;margin:.12em .1em 0 0}
+
+/* movimiento sutil al pasar el ratón (solo ordenador) */
+@media(hover:hover) and (pointer:fine){
+.pill,.ph .btn,.phh .btn,#want,.pmbtn,.ctseg button,.seg button{transition:transform .22s cubic-bezier(.23,1,.32,1),box-shadow .22s cubic-bezier(.23,1,.32,1),background-color .2s ease,color .2s ease}
+.pill:hover,.ph .btn:hover,.phh .btn:hover,#want:hover{transform:translateY(-2px);box-shadow:0 8px 18px -10px rgba(0,0,0,.45)}
+.pmbtn:hover{transform:translateY(-1px)}
+.pill svg,#want svg{transition:translate .22s cubic-bezier(.23,1,.32,1)}
+.pill:hover svg,#want:hover svg{translate:3px 0}
+.pill:active,.ph .btn:active,.phh .btn:active,#want:active,.pmbtn:active{transform:translateY(0) scale(.97);box-shadow:none;transition-duration:.1s}
+.aud li,.keys li,.out>div{transition:transform .25s cubic-bezier(.23,1,.32,1)}
+.aud li:hover{transform:translateY(-2px)}
+}
+@media(prefers-reduced-motion:reduce){.pill:hover,.ph .btn:hover,.phh .btn:hover,#want:hover,.pmbtn:hover,.aud li:hover{transform:none}}
 </style>
 </head>
 <body>
