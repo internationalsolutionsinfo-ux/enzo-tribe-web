@@ -30,8 +30,7 @@
 ]}
 </script>
 <meta name="theme-color" content="#0b0b0b">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="/fonts/fonts.css" rel="stylesheet">
 <style>
 /* Opción 4 · Monocromo fintech
    VOICE: banca privada moderna: limpia, táctil, segura
@@ -759,6 +758,14 @@ details[open] summary::after{background-color:var(--or)}
 .seg.el button{position:relative;z-index:1;background:none!important}
 .seg .sk{position:absolute;top:4px;bottom:4px;left:0;right:0;border-radius:999px;z-index:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){.seg .sk{transition:none!important}}
+.calok{min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;padding:40px 28px}
+.cal iframe[hidden]{display:none}
+.calok b{color:var(--k);font-size:20px;font-weight:600;letter-spacing:-.02em}
+.calok p{max-width:44ch;color:var(--g4);font-size:15px;line-height:1.55;margin:0;text-align:center!important}
+.calok small{font-size:12.5px;color:var(--g4);max-width:44ch}
+.calok small a{color:inherit;text-decoration:underline}
+.cal:has(.calok){min-height:0!important;height:auto!important}
+.calok .pill{background:var(--k);color:#fff}
 </style>
 </head>
 <body>
@@ -908,7 +915,7 @@ details[open] summary::after{background-color:var(--or)}
   </div>
   <div class="ctr">
     <div class="seg ctseg" role="tablist" aria-label="Cómo quieres hablar con nosotros"><button type="button" role="tab" data-tab="cal" aria-pressed="true">Reservar videollamada</button><button type="button" role="tab" data-tab="form" aria-pressed="false">Prefiero que me llaméis</button></div>
-    <div class="cal" id="ctCal"><span class="ld">Cargando calendario…</span><iframe id="calF" title="Reservar reunión online con Enzo Tribe Capital Investment" data-src="https://calendly.com/enzotribeweb/30min?embed_type=Inline&amp;hide_gdpr_banner=1&amp;locale=es" loading="lazy"></iframe></div>
+    <div class="cal" id="ctCal"><div class="calok" id="calOk"><b>Elige día y hora para la videollamada</b><p>El calendario de reservas lo ofrece Calendly, un servicio externo que usa sus propias cookies. Solo se carga si pulsas el botón.</p><button type="button" class="pill" id="calGo">Ver horarios disponibles</button><small>Más información en <a href="../aviso-legal/#cookies">Cookies</a>. Si lo prefieres, elige «Prefiero que me llaméis».</small></div><span class="ld" hidden>Cargando calendario…</span><iframe id="calF" title="Reservar reunión online con Enzo Tribe Capital Investment" data-src="https://calendly.com/enzotribeweb/30min?embed_type=Inline&amp;hide_gdpr_banner=1&amp;locale=es" loading="lazy"></iframe></div>
     <form id="form" novalidate hidden>
     <label class="full">Nombre<input id="f-n" autocomplete="name" aria-describedby="e-n"><small class="err" id="e-n"></small></label>
     <div class="full tel"><span id="l-t">Teléfono</span><div class="telrow"><select id="f-pfx" aria-label="Prefijo del país" autocomplete="tel-country-code"><option value="+34" data-f="🇪🇸" data-n="España" selected>🇪🇸 +34</option><option value="+351" data-f="🇵🇹" data-n="Portugal">🇵🇹 +351</option><option value="+33" data-f="🇫🇷" data-n="Francia">🇫🇷 +33</option><option value="+39" data-f="🇮🇹" data-n="Italia">🇮🇹 +39</option><option value="+49" data-f="🇩🇪" data-n="Alemania">🇩🇪 +49</option><option value="+44" data-f="🇬🇧" data-n="Reino Unido">🇬🇧 +44</option><option value="+353" data-f="🇮🇪" data-n="Irlanda">🇮🇪 +353</option><option value="+31" data-f="🇳🇱" data-n="Países Bajos">🇳🇱 +31</option><option value="+32" data-f="🇧🇪" data-n="Bélgica">🇧🇪 +32</option><option value="+352" data-f="🇱🇺" data-n="Luxemburgo">🇱🇺 +352</option><option value="+41" data-f="🇨🇭" data-n="Suiza">🇨🇭 +41</option><option value="+43" data-f="🇦🇹" data-n="Austria">🇦🇹 +43</option><option value="+376" data-f="🇦🇩" data-n="Andorra">🇦🇩 +376</option><option value="+377" data-f="🇲🇨" data-n="Mónaco">🇲🇨 +377</option><option value="+1" data-f="🇺🇸" data-n="Estados Unidos / Canadá">🇺🇸 +1</option><option value="+52" data-f="🇲🇽" data-n="México">🇲🇽 +52</option><option value="+57" data-f="🇨🇴" data-n="Colombia">🇨🇴 +57</option><option value="+54" data-f="🇦🇷" data-n="Argentina">🇦🇷 +54</option><option value="+56" data-f="🇨🇱" data-n="Chile">🇨🇱 +56</option><option value="+51" data-f="🇵🇪" data-n="Perú">🇵🇪 +51</option><option value="+58" data-f="🇻🇪" data-n="Venezuela">🇻🇪 +58</option><option value="+598" data-f="🇺🇾" data-n="Uruguay">🇺🇾 +598</option><option value="+971" data-f="🇦🇪" data-n="Emiratos Árabes Unidos">🇦🇪 +971</option><option value="+966" data-f="🇸🇦" data-n="Arabia Saudí">🇸🇦 +966</option><option value="+974" data-f="🇶🇦" data-n="Catar">🇶🇦 +974</option><option value="+212" data-f="🇲🇦" data-n="Marruecos">🇲🇦 +212</option></select><input id="f-t" type="tel" autocomplete="tel-national" inputmode="tel" required aria-required="true" aria-labelledby="l-t" aria-describedby="e-t" placeholder="600 000 000"></div><small class="err" id="e-t"></small></div>
@@ -929,7 +936,7 @@ details[open] summary::after{background-color:var(--or)}
 <footer><div class="r"><span>Enzo Tribe S.L. · CIF B88857230 · Plaza del Ayuntamiento 26, 46002 Valencia</span><span>enzotribesl@gmail.com · +34 659 526 495</span><span><a href="../aviso-legal/">Aviso legal</a> · <a href="../aviso-legal/#privacidad">Privacidad</a> · <a href="../aviso-legal/#cookies">Cookies</a></span></div><p>La información de esta web es divulgativa y no constituye asesoramiento fiscal, jurídico ni financiero. La deducción depende del cumplimiento de los arts. 36 y 39.7 LIS y de la cuota disponible de cada contribuyente.</p></footer>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="/three.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -938,13 +945,12 @@ const eur=n=>Math.round(n).toLocaleString('es-ES')+' €';
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));
 
 
-/* calendly: load when near */
-{const f=$('calF');if(f){const go=()=>{if(!f.src){f.src=f.dataset.src+'&embed_domain='+location.hostname;f.addEventListener('load',()=>{const l=f.parentNode.querySelector('.ld');l&&l.remove()},{once:true})}};
-if('IntersectionObserver' in window){const io=new IntersectionObserver(e=>{if(e.some(x=>x.isIntersecting)){go();io.disconnect()}},{rootMargin:'800px 0px'});io.observe(f)}else go();
-f.addEventListener('go',go);}}
+/* calendly: solo se carga cuando la persona lo pide (cookies de terceros) */
+{const f=$('calF'),ok=$('calOk');if(f){const go=()=>{if(f.src)return;ok&&ok.remove();const l=f.parentNode.querySelector('.ld');l&&(l.hidden=false);f.hidden=false;f.src=f.dataset.src+'&embed_domain='+location.hostname;f.addEventListener('load',()=>{l&&l.remove()},{once:true})};
+f.hidden=true;$('calGo')&&$('calGo').addEventListener('click',go);}}
 
 /* contacto: pestañas calendario / formulario */
-function ctTab(t){document.querySelectorAll('.ctseg [data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));$('ctCal').hidden=t!=='cal';$('form').hidden=t!=='form';if(t==='cal'){const f=$('calF');if(f&&!f.src)f.dispatchEvent(new Event('go'))}}
+function ctTab(t){document.querySelectorAll('.ctseg [data-tab]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.tab===t));$('ctCal').hidden=t!=='cal';$('form').hidden=t!=='form';}
 document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>ctTab(b.dataset.tab)));
 
 /* prefijo: nombre del país solo con el desplegable abierto */
