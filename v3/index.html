@@ -30,7 +30,8 @@
 ]}
 </script>
 <meta name="theme-color" content="#0b0b0b">
-<link href="/fonts/fonts.css" rel="stylesheet">
+<link rel="preload" href="/fonts/sora-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/sora-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:'Sora';font-style:normal;font-display:swap;font-weight:300;src:url(/fonts/sora-latin-300-normal.woff2) format('woff2');}@font-face{font-family:'Sora';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/sora-latin-400-normal.woff2) format('woff2');}@font-face{font-family:'Sora';font-style:normal;font-display:swap;font-weight:500;src:url(/fonts/sora-latin-500-normal.woff2) format('woff2');}@font-face{font-family:'Sora';font-style:normal;font-display:swap;font-weight:600;src:url(/fonts/sora-latin-600-normal.woff2) format('woff2');}@font-face{font-family:'Sora';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/sora-latin-700-normal.woff2) format('woff2');}@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:400;src:url(/fonts/montserrat-latin-400-normal.woff2) format('woff2');}@font-face{font-family:'Montserrat';font-style:normal;font-display:swap;font-weight:700;src:url(/fonts/montserrat-latin-700-normal.woff2) format('woff2');}</style>
 <style>
 /* Opción 4 · Monocromo fintech
    VOICE: banca privada moderna: limpia, táctil, segura
@@ -191,7 +192,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .side{position:fixed;left:max(24px,calc(50vw - 720px + 40px));top:50%;translate:0 -50%;z-index:30;list-style:none;margin:0;padding:0 0 0 14px;display:grid;gap:22px;font-size:10.5px;line-height:1.25;opacity:0;transition:opacity .3s ease}
 .side.on{opacity:1}
 .side::before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--g2);border-radius:2px}
-.side i{position:absolute;left:0;top:0;width:2px;background:var(--k);border-radius:2px;transition:top .4s var(--ease),height .4s var(--ease)}
+.side .sind{list-style:none;margin:0;padding:0;position:absolute;left:0;top:0;width:2px;background:var(--k);border-radius:2px;transition:top .4s var(--ease),height .4s var(--ease)}
 .side a{text-decoration:none;color:var(--g3);display:block;max-width:12ch;transition:color .2s ease}
 .side a.on{color:var(--k);font-weight:600}
 @media(max-width:1100px){.side{display:none}}
@@ -768,18 +769,18 @@ details[open] summary::after{background-color:var(--or)}
 .calok .pill{background:var(--k);color:#fff}
 
 /* leyenda bajo CINE y 39.7 */
-.ph .word .cap{display:block;font-size:13px;line-height:1.4;font-weight:500;letter-spacing:0;color:color-mix(in srgb,var(--ink) 58%,transparent);max-width:30ch;margin-top:clamp(12px,1.6vw,20px);text-wrap:balance;animation:ph-rise .8s var(--ease) .3s both}
+.ph .word .cap{display:block;font-size:13px;line-height:1.4;font-weight:500;letter-spacing:0;color:#55595f;max-width:30ch;margin-top:clamp(12px,1.6vw,20px);text-wrap:balance;animation:ph-rise .8s var(--ease) .3s both}
 .ph #wr .cap{margin-left:auto;text-align:right}
 @media(max-width:600px){.ph .word .cap{font-size:12px;max-width:26ch;margin-top:10px}}
 .ph .run li,.phh .run li{font-size:clamp(17px,1.55vw,24px)!important}
 </style>
 </head>
 <body>
-<ul class="side" id="side" aria-hidden="true"><i id="sidei"></i><li><a href="#top">Inicio</a></li><li><a href="#nosotros">Claves del proceso</a></li><li><a href="#condiciones">Condiciones</a></li><li><a href="#nosotros-eq">Quiénes somos</a></li><li><a href="#simulador">Casos prácticos</a></li><li><a href="#canarias">Perfil del inversor</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul>
+<ul class="side" id="side"><li class="sind" id="sidei" aria-hidden="true"></li><li><a href="#top">Inicio</a></li><li><a href="#nosotros">Claves del proceso</a></li><li><a href="#condiciones">Condiciones</a></li><li><a href="#nosotros-eq">Quiénes somos</a></li><li><a href="#simulador">Casos prácticos</a></li><li><a href="#canarias">Perfil del inversor</a></li><li><a href="#faq">Preguntas</a></li><li><a href="#contacto">Contacto</a></li></ul>
 
 <div class="frame">
 <header class="phh"><div class="wrap pbar">
-  <a class="plogo" href="#top" aria-label="Enzo Tribe Capital Investment, inicio"><img src="mark.png" alt="" width="42" height="30"><span><b>Enzo</b> Tribe<small>CAPITAL INVESTMENT</small></span></a>
+  <a class="plogo" href="#top"><img src="mark-84.webp" alt="" width="42" height="30"><span><b>Enzo</b> Tribe<small>CAPITAL INVESTMENT</small></span></a>
   <nav class="pnav" id="nav" aria-label="Principal"><button class="pmbtn" id="mb" type="button" aria-expanded="false" aria-controls="ppanel">Menú <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
     <div class="ppanel" id="ppanel"><a href="#top">Inicio</a><a href="#nosotros">Claves del proceso</a><a href="#condiciones">Condiciones y límites</a><a href="#nosotros-eq">Quiénes somos</a><a href="#simulador">Casos prácticos</a><a href="#canarias">Perfil del inversor</a><a href="#faq">Preguntas frecuentes</a><a href="#contacto">Contacto</a></div></nav>
   <a class="btn" href="#contacto">Solicitar consulta</a>
@@ -788,13 +789,13 @@ details[open] summary::after{background-color:var(--or)}
 <div class="ph">
 <section class="zhero" id="top" aria-labelledby="h1">
   <div class="zpin" id="zpin">
-    <div class="zl" id="zl" aria-hidden="true"><picture><source media="(max-aspect-ratio:4/5)" srcset="butacas-movil.webp"><img src="butacas-3024.webp" srcset="butacas-1600.webp 1600w, butacas-3024.webp 3024w" sizes="100vw" alt=""></picture><i></i><b id="zb">20 %</b><p id="zp">Rentabilidad fiscal</p></div>
+    <div class="zl" id="zl" aria-hidden="true"><picture><source media="(max-aspect-ratio:4/5)" srcset="butacas-movil.webp"><img src="butacas-3024.webp" srcset="butacas-1200.webp 1200w, butacas-1600.webp 1600w, butacas-3024.webp 3024w" sizes="100vw" alt=""></picture><i></i><b id="zb">20 %</b><p id="zp">Rentabilidad fiscal</p></div>
     <div class="wrap">
       <div class="top" id="htop">
         <div class="ask" id="ask"><p>Reserva una videollamada de 30 minutos o déjanos tus datos y te llamamos</p><a class="btn" href="#contacto">Solicitar consulta <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></div>
         <h1 id="h1"><span>Capital para crear</span> <span class="o">Estrategia para crecer</span> <span>Incentivos fiscales</span></h1>
       </div>
-      <div class="word" aria-hidden="true"><span id="wl"><span>CINE</span><small class="cap">Audiovisual, artes escénicas y espectáculos en vivo</small></span><div class="zframe" id="frame"><img src="butacas-1600.webp" alt=""><b id="fb">20 %</b></div><span id="wr"><span>39.7</span><small class="cap">Artículo de la Ley del Impuesto sobre Sociedades que regula la deducción</small></span></div>
+      <div class="word" aria-hidden="true"><span id="wl"><span>CINE</span><small class="cap">Audiovisual, artes escénicas y espectáculos en vivo</small></span><div class="zframe" id="frame"><img src="butacas-800.webp" srcset="butacas-800.webp 800w, butacas-1200.webp 1200w, butacas-1600.webp 1600w" sizes="(max-width:600px) 92vw, 32vw" alt="" decoding="async"><b id="fb">20 %</b></div><span id="wr"><span>39.7</span><small class="cap">Artículo de la Ley del Impuesto sobre Sociedades que regula la deducción</small></span></div>
       <div class="facts" id="facts">
         <div><b>Art. 39.7 LIS</b>Contrato de Financiación y comunicación a la Agencia Tributaria</div>
         <div><b>15 ejercicios</b>para aplicar el resto si supera el límite de tu cuota</div>
@@ -867,7 +868,7 @@ details[open] summary::after{background-color:var(--or)}
       <h2 id="si">Casos prácticos</h2>
       <p class="t">Elige tu perfil y escribe la aportación para ver cómo se traduce en tu impuesto. En la consulta preparamos tu caso con tus cifras reales.</p><div class="cwrap" id="cwrap" aria-hidden="true"><div class="card3d" id="card3d">
     <div class="sheen" id="sheen"></div>
-    <div class="ctop"><img src="../mark-ec.png" alt=""><span>Enzo Tribe<em>Capital Investment</em></span></div>
+    <div class="ctop"><img src="../mark-ec.png" alt="" width="240" height="171" loading="lazy" decoding="async"><span>Enzo Tribe<em>Capital Investment</em></span></div>
     <div class="chipm"><i></i><i></i><i></i><i></i></div>
     <div class="cnum">20<sup>%</sup></div>
     <div class="cline">Incentivo fiscal · Rentabilidad bruta</div>
@@ -920,7 +921,7 @@ details[open] summary::after{background-color:var(--or)}
     </div>
   </div>
   <div class="ctr">
-    <div class="seg ctseg" role="tablist" aria-label="Cómo quieres hablar con nosotros"><button type="button" role="tab" data-tab="cal" aria-pressed="true">Reservar videollamada</button><button type="button" role="tab" data-tab="form" aria-pressed="false">Prefiero que me llaméis</button></div>
+    <div class="seg ctseg" role="group" aria-label="Cómo quieres hablar con nosotros"><button type="button" data-tab="cal" aria-pressed="true">Reservar videollamada</button><button type="button" data-tab="form" aria-pressed="false">Prefiero que me llaméis</button></div>
     <div class="cal" id="ctCal"><div class="calok" id="calOk"><b>Elige día y hora para la videollamada</b><p>El calendario de reservas lo ofrece Calendly, un servicio externo que usa sus propias cookies. Solo se carga si pulsas el botón.</p><button type="button" class="pill" id="calGo">Ver horarios disponibles</button><small>Más información en <a href="../aviso-legal/#cookies">Cookies</a>. Si lo prefieres, elige «Prefiero que me llaméis».</small></div><span class="ld" hidden>Cargando calendario…</span><iframe id="calF" title="Reservar reunión online con Enzo Tribe Capital Investment" data-src="https://calendly.com/enzotribeweb/30min?embed_type=Inline&amp;hide_gdpr_banner=1&amp;locale=es" loading="lazy"></iframe></div>
     <form id="form" novalidate hidden>
     <label class="full">Nombre<input id="f-n" autocomplete="name" aria-describedby="e-n"><small class="err" id="e-n"></small></label>
@@ -942,7 +943,6 @@ details[open] summary::after{background-color:var(--or)}
 <footer><div class="r"><span>Enzo Tribe S.L. · CIF B88857230 · Plaza del Ayuntamiento 26, 46002 Valencia</span><span>enzotribesl@gmail.com · +34 659 526 495</span><span><a href="../aviso-legal/">Aviso legal</a> · <a href="../aviso-legal/#privacidad">Privacidad</a> · <a href="../aviso-legal/#cookies">Cookies</a></span></div><p>La información de esta web es divulgativa y no constituye asesoramiento fiscal, jurídico ni financiero. La deducción depende del cumplimiento de los arts. 36 y 39.7 LIS y de la cuota disponible de cada contribuyente.</p></footer>
 </div>
 
-<script src="/three.min.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -993,10 +993,12 @@ function lay(el){
   const r=document.createRange();
   for(let q=pick.lines.length-2;q>=0;q--){const [i,j]=pick.lines[q];r.setStart(ws[i].n,ws[i].s);r.setEnd(ws[j].n,ws[j].e);
     const f=r.extractContents(),s2=document.createElement('span');s2.className='jline';s2.appendChild(f);r.insertNode(s2)}
+  el.querySelectorAll('a,b,strong,em,i').forEach(x=>{if(!x.textContent.trim()&&!x.querySelector('img,svg'))x.remove()});
   el._jout=el.innerHTML}
 function tune(){document.querySelectorAll(SEL).forEach(el=>{try{lay(el)}catch(e){}})}
 let tw=0,tT;const go=()=>{if(innerWidth===tw)return;tw=innerWidth;tune()};
-(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>{go();setTimeout(()=>{tw=0;go()},800)});
+const idle=f=>('requestIdleCallback' in window)?requestIdleCallback(f,{timeout:2500}):setTimeout(f,600);
+(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>idle(go));
 addEventListener('resize',()=>{clearTimeout(tT);tT=setTimeout(go,200)});
 document.addEventListener('click',e=>{if(e.target.closest('#faqL,[data-fd],.seg,.ctseg'))setTimeout(()=>{tw=0;go()},350)});}
 /* interruptores: el indicador se estira hacia el nuevo botón y rebota al llegar */
@@ -1096,13 +1098,15 @@ function makeBlob(canvas,opts){
     rx.t=opts.rx+py*.5;ry.t=px*.7+t*opts.spin;spring(rx,dt);spring(ry,dt);
     mesh.rotation.set(rx.x,ry.x,opts.rz||0);R.render(scene,cam)}};
 }
-if(window.THREE&&!RM){try{
+function start3d(){if(!window.THREE||RM)return;try{
   const A=$('blob')&&makeBlob($('blob'),{geo:()=>new THREE.TorusGeometry(1,.52,90,180),color:0x050505,rough:.18,metal:.35,env:1.4,key:.6,amb:.15,amp:.16,k:1,z:9.6,rx:.9,speed:1,spin:.25});
   const B=makeBlob($('drop'),{geo:()=>{const g=new THREE.SphereGeometry(1.6,128,96);g.scale(1.25,.55,1);return g},color:0xf4f4f4,rough:.22,metal:0,env:1.1,key:.5,amb:.55,amp:.22,k:1,z:6.4,rx:-.15,speed:.6,spin:.08});
-  const loop=now=>{A&&A.tick(now,mx,my);B.tick(now,0,0);
-    requestAnimationFrame(loop)};
+  let vis=true;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)requestAnimationFrame(loop)}).observe($('drop'));
+  const loop=now=>{if(!vis)return;A&&A.tick(now,mx,my);B.tick(now,0,0);requestAnimationFrame(loop)};
   requestAnimationFrame(loop);
 }catch(err){}}
+/* la librería 3D (600 KB) solo se descarga cuando la gota está cerca de verse */
+{const d=$('drop');if(d&&!RM){const io=new IntersectionObserver(e=>{if(!e[0].isIntersecting)return;io.disconnect();const sc=document.createElement('script');sc.src='/three.min.js';sc.onload=start3d;document.head.appendChild(sc)},{rootMargin:'600px 0px'});io.observe(d)}}
 
 /* ---------- static cases ---------- */
 const CS=[null,
